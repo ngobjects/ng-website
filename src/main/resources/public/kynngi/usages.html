@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kynngi usages</title>
+<meta name="description" content="kynngi: marks, lockups, states and errors for the stave brand concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;600&display=swap">
+<style>
+:root {
+	--night: #121018;
+	--ink: #1c1924;
+	--vellum: #f4eee1;
+	--page: #fbf8f1;
+	--line: #e2d8c3;
+	--muted: #5a5361;
+	--ash: #b9b1a1;
+	--lapis: #2f45c8;
+	--lapis-light: #8c9cff;
+	--coral: #c4362b;
+	--amber: #a35f00;
+	--spark: #e8930c;
+
+	/* The stave's core, per ground */
+	--core: var(--lapis);
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	padding: 2rem 1rem 4rem;
+	background: var(--vellum);
+	color: var(--ink);
+	font: 15px/1.5 "Spline Sans", system-ui, sans-serif;
+}
+
+main { max-width: 1100px; margin: 0 auto; }
+
+h1, h2, h3 { font-family: "Newsreader", serif; font-weight: 600; letter-spacing: -.01em; }
+h1 { font-size: 2rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.4rem; margin: 2.75rem 0 .25rem; }
+h3 { font-size: 1.1rem; margin: 0; }
+h3 i { font-weight: 400; color: var(--muted); }
+
+.intro, .note { color: var(--muted); max-width: 70ch; margin: 0 0 1.25rem; }
+.sheets { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0 0 1.25rem; font-size: .9rem; }
+.sheets a, .intro a { color: var(--lapis); }
+
+svg.mark { display: block; width: 100%; height: 100%; color: var(--ink); }
+code { font-family: "Spline Sans Mono", ui-monospace, Menlo, monospace; }
+
+/* Grids of tiles, as on the glytta and engifer sheets */
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); background: var(--page); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tile { padding: 1.25rem; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
+.tile .big { width: 128px; height: 128px; margin: 0 auto .75rem; }
+.tile .small { display: flex; gap: .75rem; align-items: end; justify-content: center; margin-bottom: .9rem; }
+.tile p { color: var(--muted); font-size: .85rem; margin: .25rem 0 0; }
+.dark { --core: var(--lapis-light); }
+.tiles.dark { background: var(--night); border-color: var(--night); }
+.dark .tile { color: var(--vellum); box-shadow: 1px 0 0 #2a2633, 0 1px 0 #2a2633; }
+.dark .tile svg.mark { color: var(--vellum); }
+.dark .tile p { color: var(--ash); }
+.dark .tile .big { width: 72px; height: 72px; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+
+/* Lockups */
+
+.lockup { display: flex; align-items: center; gap: .8rem; padding: 1.25rem 1.5rem; border-radius: 12px; border: 1px solid var(--line); background: var(--page); }
+.lockup .m { flex: none; width: 64px; height: 64px; }
+.lockup .word { font-family: "Newsreader", serif; font-size: 56px; font-weight: 560; letter-spacing: -.035em; line-height: 1; }
+.lockup .word .ng { color: var(--lapis); }
+.lockup.on-dark { --core: var(--lapis-light); background: var(--night); border-color: var(--night); color: var(--vellum); }
+.lockup.on-dark svg.mark { color: var(--vellum); }
+.lockup.on-dark .word .ng { color: var(--lapis-light); }
+.lockup.long { flex-direction: column; align-items: flex-start; gap: .35rem; background: var(--lapis); border-color: var(--lapis); color: var(--vellum); }
+.lockup.long .word { font-size: 44px; font-weight: 400; font-style: italic; }
+.lockup.long .word b { font-weight: 600; font-style: normal; }
+.lockup.long small { font-size: .85rem; color: #dfe3ff; }
+.lockup.long .eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #c3cbff; }
+
+/* Demos */
+
+.demo { background: var(--page); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1rem; }
+.demo .label { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 .75rem; }
+.fake h2 { margin: 0 0 .5rem; font-size: 1.5rem; }
+
+/* The inline message. In a real app it lands in pages with unknown CSS, so it would carry its styles inline and reset what it inherits */
+.ngerr { display: inline-flex; align-items: flex-start; gap: .65rem; max-width: 36rem; vertical-align: middle; margin: .2rem 0;
+	padding: .55rem .8rem .6rem .6rem; border-radius: 8px; background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+	box-shadow: inset 3px 0 0 var(--accent); font: 400 13px/1.45 "Spline Sans", system-ui, sans-serif; color: var(--ink); text-align: left; letter-spacing: 0; }
+.ngerr-mark { flex: none; width: 32px; height: 32px; }
+.ngerr-kind { font-weight: 700; color: var(--accent); }
+.ngerr-el { font-size: 12px; font-weight: 600; }
+.ngerr-msg { display: block; color: #3a3440; }
+.ngerr-msg b { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 12px; }
+
+.ngchip { display: inline-flex; align-items: center; gap: .3rem; padding: .05rem .45rem .05rem .2rem; border-radius: 999px; vertical-align: middle;
+	background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); font: 600 11px/1.6 "Spline Sans", sans-serif; color: var(--accent); }
+.ngchip-mark { width: 18px; height: 18px; }
+.ngchip code { font-size: 11px; }
+
+.error { --accent: var(--coral); --tint: #fbe9e6; }
+.warning { --accent: var(--amber); --tint: #fdf3df; }
+.fine { --accent: var(--lapis); --tint: #e9ecfb; }
+
+.expired { display: grid; grid-template-columns: 160px 1fr; gap: 2rem; align-items: center; background: #ece6d8; border-color: #d8cdb5; }
+.expired .big { width: 160px; height: 160px; }
+.expired h3 { font-size: 1.6rem; margin: 0 0 .4rem; }
+.expired p { color: #4e473f; margin: 0 0 1rem; max-width: 46ch; }
+.expired .button { display: inline-block; background: var(--ink); color: var(--vellum); font-weight: 600; text-decoration: none; padding: .55rem 1.1rem; border-radius: 8px; }
+@media (max-width: 40rem) { .expired { grid-template-columns: 1fr; } }
+
+/* Colour and type */
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .75rem; }
+.swatch div { height: 64px; border-radius: 10px; border: 1px solid rgba(28, 25, 36, .1); }
+.swatch strong { display: block; font-size: .85rem; margin-top: .4rem; }
+.swatch code { font-size: .78rem; color: var(--muted); }
+
+.type { display: grid; gap: .6rem; }
+.type div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+.type span:last-child { font-size: .85rem; color: var(--muted); }
+
+.code { margin: 0; padding: 1.1rem 1.25rem; border-radius: 12px; background: var(--night); color: var(--vellum); font: 14px/1.65 "Spline Sans Mono", ui-monospace, monospace; overflow-x: auto; }
+.code .t { color: var(--lapis-light); } .code .a { color: var(--ash); } .code .v { color: #f2c46b; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+	<defs>
+		<!-- The stave: a bind-rune of the name. y's fork and i's stem on top, k's arms to the right, two n bars to the left, g's hook below -->
+		<g id="arms" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M32 9 V51" />
+			<path d="M32 19 L24 9 M32 19 L40 9" />
+			<path d="M32 32 L45 21 M32 32 L45 43" />
+			<path d="M32 32 H15 M21 27.5 V36.5 M15 26 V38" />
+			<path d="M32 51 C32 57.5 26 59 21.5 55.5" />
+		</g>
+		<g id="dots" fill="currentColor">
+			<circle cx="46.6" cy="19.7" r="2.6" />
+			<circle cx="46.6" cy="44.3" r="2.6" />
+		</g>
+
+		<!-- Bound: the mark -->
+		<symbol id="k-bound" viewBox="0 0 64 64">
+			<use href="#arms" />
+			<use href="#dots" />
+			<circle cx="32" cy="32" r="5.2" stroke="currentColor" stroke-width="2.2" style="fill: var(--core)" />
+		</symbol>
+
+		<!-- Kindled: success, the core alight and throwing light between the arms -->
+		<symbol id="k-kindled" viewBox="0 0 64 64">
+			<circle cx="32" cy="32" r="14" style="fill: var(--core)" fill-opacity=".12" />
+			<circle cx="32" cy="32" r="9.5" style="fill: var(--core)" fill-opacity=".2" />
+			<use href="#arms" />
+			<use href="#dots" />
+			<g stroke-width="1.8" stroke-linecap="round" style="stroke: var(--core)">
+				<path d="M26.4 26.4 L23.6 23.6 M26.4 37.6 L23.6 40.4 M39.5 32 H43" />
+			</g>
+			<circle cx="32" cy="32" r="5.2" stroke="currentColor" stroke-width="2.2" style="fill: var(--core)" />
+			<circle cx="32" cy="32" r="1.6" fill="#fff" />
+		</symbol>
+
+		<!-- Flickering: a warning, the core burning amber and a spark jumping off one arm -->
+		<symbol id="k-flicker" viewBox="0 0 64 64">
+			<use href="#arms" />
+			<circle cx="46.6" cy="44.3" r="2.6" fill="currentColor" />
+			<path d="M47.5 11.5 L49.2 16.3 L54 18 L49.2 19.7 L47.5 24.5 L45.8 19.7 L41 18 L45.8 16.3 Z" fill="#e8930c" />
+			<path d="M53 9.5 L55.5 7.5 M56.5 13 L59.5 12.2" stroke="#e8930c" stroke-width="1.5" stroke-linecap="round" />
+			<circle cx="32" cy="32" r="5.2" stroke="currentColor" stroke-width="2.2" fill="#e8930c" />
+		</symbol>
+
+		<!-- Broken: an error, the stave snapped, the fork knocked askew, a terminal fallen off, the core cracked -->
+		<symbol id="k-broken" viewBox="0 0 64 64">
+			<g transform="rotate(-6 32 40)">
+				<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M32 26.5 V51" />
+					<path d="M32 51 C32 57.5 26 59 21.5 55.5" />
+					<path d="M32 32 H15 M21 27.5 V36.5 M15 26 V38" />
+					<path d="M32 32 L45 21 M32 32 L40.5 39.2" />
+					<g transform="translate(3.5 -1.5) rotate(16 32 22)">
+						<path d="M32 9 V21.5 M32 19 L24 9 M32 19 L40 9" />
+					</g>
+				</g>
+				<circle cx="46.6" cy="19.7" r="2.6" fill="currentColor" />
+			</g>
+			<circle cx="50" cy="58.5" r="2.6" fill="currentColor" />
+			<g transform="rotate(-6 32 40)">
+				<circle cx="32" cy="32" r="5.2" stroke="currentColor" stroke-width="2.2" fill="#c4362b" />
+				<path d="M29.6 28.6 L32.6 31.2 L30.6 33 L34.2 35.8" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+			</g>
+		</symbol>
+
+		<!-- Faded: expired, rubbed out like old chalk, the core gone dark -->
+		<symbol id="k-faded" viewBox="0 0 64 64">
+			<g stroke-dasharray="5 2.6" opacity=".9" style="color: #b9b1a1">
+				<use href="#arms" />
+			</g>
+			<g fill="none" stroke="#b9b1a1" stroke-width="1.6">
+				<circle cx="46.6" cy="19.7" r="2.2" />
+				<circle cx="46.6" cy="44.3" r="2.2" />
+				<circle cx="32" cy="32" r="5" />
+			</g>
+		</symbol>
+
+		<!-- The sigil: the stave cut down to the fork, the stem and the core, for favicons -->
+		<symbol id="k-sigil" viewBox="0 0 64 64">
+			<g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M32 26 V58" />
+				<path d="M32 26 L18 7 M32 26 L46 7" />
+			</g>
+			<circle cx="32" cy="38" r="9" stroke="currentColor" stroke-width="4" style="fill: var(--core)" />
+		</symbol>
+	</defs>
+</svg>
+
+<main>
+<h1>kynngi usages</h1>
+<nav class="sheets"><a href="index.html">kynngi</a> <a href="../glytta/usages.html">glytta usages, for comparison</a> <a href="../logo-explorations/errors.html">engifer errors</a></nav>
+<p class="intro">The stave at work: the marks and lockups, five states matched to kinds of problem, and the inline messages, chips and expired page built on them, as on the <a href="../glytta/usages.html">glytta sheet</a>. A concept only: nothing here is in the framework.</p>
+
+<h2>Marks</h2>
+<p class="note">An invented stave, not a borrowed one: a bind-rune of the name's own letters around a core. At 128, 32 and 16 pixels.</p>
+<div class="tiles">
+	<div class="tile">
+		<div class="big"><svg class="mark" role="img" aria-label="The kynngi stave"><use href="#k-bound" /></svg></div>
+		<div class="small">
+			<div style="width: 32px; height: 32px"><svg class="mark" aria-hidden="true"><use href="#k-bound" /></svg></div>
+			<div style="width: 16px; height: 16px"><svg class="mark" aria-hidden="true"><use href="#k-bound" /></svg></div>
+		</div>
+		<h3>The stave</h3>
+		<p>The main mark. y's fork and i's stem on top, k's arms, two n bars, g's hook. Too fine at 16.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" role="img" aria-label="The kynngi sigil"><use href="#k-sigil" /></svg></div>
+		<div class="small">
+			<div style="width: 32px; height: 32px"><svg class="mark" aria-hidden="true"><use href="#k-sigil" /></svg></div>
+			<div style="width: 16px; height: 16px"><svg class="mark" aria-hidden="true"><use href="#k-sigil" /></svg></div>
+		</div>
+		<h3>The sigil</h3>
+		<p>Fork, stem and core only. Holds up as a favicon.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" role="img" aria-label="The kynngi stave, kindled"><use href="#k-kindled" /></svg></div>
+		<div class="small">
+			<div style="width: 32px; height: 32px"><svg class="mark" aria-hidden="true"><use href="#k-kindled" /></svg></div>
+			<div style="width: 16px; height: 16px"><svg class="mark" aria-hidden="true"><use href="#k-kindled" /></svg></div>
+		</div>
+		<h3>Kindled</h3>
+		<p>The hero version: the core alight.</p>
+	</div>
+</div>
+
+<h2>Lockups</h2>
+<p class="note">The wordmark is Newsreader, set tight, with the framework's <code>ng</code> picked out in lapis, as engifer did.</p>
+<div class="two">
+	<div class="lockup on-dark"><svg class="mark m" aria-hidden="true"><use href="#k-kindled" /></svg><span class="word">kyn<span class="ng">ng</span>i</span></div>
+	<div class="lockup"><svg class="mark m" aria-hidden="true"><use href="#k-bound" /></svg><span class="word">kyn<span class="ng">ng</span>i</span></div>
+	<div class="lockup long"><span class="eyebrow">Said in full</span><span class="word"><b>kynngi</b>magnað</span><small>Icelandic for spellbinding: charged with kynngi.</small></div>
+</div>
+
+<h2>A stave in trouble</h2>
+<p class="note">Four things that happen to a spell, each matched to a kind of problem. At 128, 32 and 20 pixels. The inline messages use them at about 32.</p>
+<div class="tiles">
+	<div class="tile">
+		<div class="big"><svg class="mark" aria-hidden="true"><use href="#k-bound" /></svg></div>
+		<div class="small"><div style="width: 32px; height: 32px"><svg class="mark" aria-hidden="true"><use href="#k-bound" /></svg></div><div style="width: 20px; height: 20px"><svg class="mark" aria-hidden="true"><use href="#k-bound" /></svg></div></div>
+		<h3>Bound <i>bundinn</i></h3>
+		<p>For reference: the mark. All is well.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" aria-hidden="true"><use href="#k-kindled" /></svg></div>
+		<div class="small"><div style="width: 32px; height: 32px"><svg class="mark" aria-hidden="true"><use href="#k-kindled" /></svg></div><div style="width: 20px; height: 20px"><svg class="mark" aria-hidden="true"><use href="#k-kindled" /></svg></div></div>
+		<h3>Kindled <i>kveiktur</i></h3>
+		<p>Success, all clear. The core alight.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" aria-hidden="true"><use href="#k-flicker" /></svg></div>
+		<div class="small"><div style="width: 32px; height: 32px"><svg class="mark" aria-hidden="true"><use href="#k-flicker" /></svg></div><div style="width: 20px; height: 20px"><svg class="mark" aria-hidden="true"><use href="#k-flicker" /></svg></div></div>
+		<h3>Flickering <i>flöktandi</i></h3>
+		<p>A warning. The core burns amber and a spark jumps off an arm: careful, but it still works.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" aria-hidden="true"><use href="#k-broken" /></svg></div>
+		<div class="small"><div style="width: 32px; height: 32px"><svg class="mark" aria-hidden="true"><use href="#k-broken" /></svg></div><div style="width: 20px; height: 20px"><svg class="mark" aria-hidden="true"><use href="#k-broken" /></svg></div></div>
+		<h3>Broken <i>brotinn</i></h3>
+		<p>An error. The stave snapped, the fork knocked askew, the core cracked.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" aria-hidden="true"><use href="#k-faded" /></svg></div>
+		<div class="small"><div style="width: 32px; height: 32px"><svg class="mark" aria-hidden="true"><use href="#k-faded" /></svg></div><div style="width: 20px; height: 20px"><svg class="mark" aria-hidden="true"><use href="#k-faded" /></svg></div></div>
+		<h3>Faded <i>máður</i></h3>
+		<p>Expired. Rubbed out like old chalk, the core gone dark.</p>
+	</div>
+</div>
+<div class="tiles dark" style="margin-top: 1rem">
+	<div class="tile"><div class="big"><svg class="mark" aria-hidden="true"><use href="#k-bound" /></svg></div><h3>Bound</h3></div>
+	<div class="tile"><div class="big"><svg class="mark" aria-hidden="true"><use href="#k-kindled" /></svg></div><h3>Kindled</h3></div>
+	<div class="tile"><div class="big"><svg class="mark" aria-hidden="true"><use href="#k-flicker" /></svg></div><h3>Flickering</h3></div>
+	<div class="tile"><div class="big"><svg class="mark" aria-hidden="true"><use href="#k-broken" /></svg></div><h3>Broken</h3></div>
+	<div class="tile"><div class="big"><svg class="mark" aria-hidden="true"><use href="#k-faded" /></svg></div><h3>Faded</h3></div>
+</div>
+
+<h2>Inline, where the error happened</h2>
+<p class="note">The message renders in place of the element that failed, so you see it where you'd see the content. Same parts as today: what went wrong, which element, the message.</p>
+<div class="demo"><p class="label">Inbox, with <code>$user.nmae</code></p>
+<div class="fake"><h2>Hello <span class="ngerr error"><span class="ngerr-mark"><svg class="mark" aria-hidden="true"><use href="#k-broken" /></svg></span><span class="ngerr-text"><span class="ngerr-kind">Unknown key</span> <code class="ngerr-el">&lt;wo:str&gt;</code><span class="ngerr-msg">While resolving keypath 'user.nmae': Unable to resolve key 'nmae' against class 'app.User'. Did you mean '<b>name</b>'?</span></span></span></h2></div></div>
+<div class="demo"><p class="label">A repetition missing its list</p>
+<div class="fake"><p>Your messages:</p><span class="ngerr error"><span class="ngerr-mark"><svg class="mark" aria-hidden="true"><use href="#k-broken" /></svg></span><span class="ngerr-text"><span class="ngerr-kind">Binding configuration error</span> <code class="ngerr-el">&lt;wo:repetition&gt;</code><span class="ngerr-msg">You must bind either [list] or [count]</span></span></span></div></div>
+<div class="demo"><p class="label">A warning (made up: ng has no warnings yet). The page still renders</p>
+<div class="fake"><p><span class="ngerr warning"><span class="ngerr-mark"><svg class="mark" aria-hidden="true"><use href="#k-flicker" /></svg></span><span class="ngerr-text"><span class="ngerr-kind">Deprecated binding</span> <code class="ngerr-el">&lt;wo:link&gt;</code><span class="ngerr-msg">[string] is deprecated. Put the link text between the tags instead.</span></span></span></p><p><a href="#" style="color: var(--lapis)">Lunch on Friday?</a></p></div></div>
+
+<h2>Compact, for tight spots</h2>
+<p class="note">Inside a table cell, a button or a line of text, a full message breaks the layout. A chip says where; hovering it, or <code>/ng/dev/problems</code>, says what.</p>
+<div class="demo"><div class="fake">
+<p>Signed in as <span class="ngchip error"><span class="ngchip-mark"><svg class="mark" aria-hidden="true"><use href="#k-broken" /></svg></span><code>user.nmae</code></span> · <a href="#" style="color: var(--lapis)">Sign out</a></p>
+<table style="border-collapse: collapse; font-size: 14px">
+	<tr><th style="text-align: left; padding: .3rem 1.5rem .3rem 0">Subject</th><th style="text-align: left">Received</th></tr>
+	<tr><td style="padding: .3rem 1.5rem .3rem 0">Lunch on Friday?</td><td><span class="ngchip error"><span class="ngchip-mark"><svg class="mark" aria-hidden="true"><use href="#k-broken" /></svg></span><code>&lt;wo:str&gt;</code></span></td></tr>
+	<tr><td style="padding: .3rem 1.5rem .3rem 0">Build #412 passed</td><td><span class="ngchip warning"><span class="ngchip-mark"><svg class="mark" aria-hidden="true"><use href="#k-flicker" /></svg></span><code>&lt;wo:str&gt;</code></span></td></tr>
+</table>
+<p style="margin: 1rem 0 0"><span class="ngchip fine"><span class="ngchip-mark"><svg class="mark" aria-hidden="true"><use href="#k-kindled" /></svg></span>All clear: no problems on this page</span></p>
+</div></div>
+
+<h2>Expired</h2>
+<p class="note">Not a programming error, so not dev-only: the page a visitor gets when the page cache or session has let go of what they clicked.</p>
+<div class="demo expired"><svg class="big" aria-hidden="true"><use href="#k-faded" /></svg><div>
+<h3>This page has faded</h3><p>The spell wore off while you were away, and the page you were on is gone. Start again from the front page.</p><a class="button" href="#">Start again</a></div></div>
+
+<h2>In a template</h2>
+<pre class="code"><span class="t">&lt;wo:if</span> <span class="a">condition</span>=<span class="v">"$user.messages"</span><span class="t">&gt;</span>
+  <span class="t">&lt;ul&gt;</span>
+    <span class="t">&lt;wo:repetition</span> <span class="a">list</span>=<span class="v">"$user.messages"</span> <span class="a">item</span>=<span class="v">"$message"</span><span class="t">&gt;</span>
+      <span class="t">&lt;li&gt;&lt;wo:link</span> <span class="a">action</span>=<span class="v">"$open"</span><span class="t">&gt;&lt;wo:str</span> <span class="a">value</span>=<span class="v">"$message.subject"</span> <span class="t">/&gt;&lt;/wo:link&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;/wo:repetition&gt;</span>
+  <span class="t">&lt;/ul&gt;</span>
+<span class="t">&lt;/wo:if&gt;</span></pre>
+
+<h2>Colour</h2>
+<p class="note">Ink on vellum with one sharp accent: lapis, the precious blue of illuminated manuscripts. It stays clear of the red, amber and green that problems use.</p>
+<div class="swatches">
+	<div class="swatch"><div style="background: #121018"></div><strong>Night</strong><code>#121018</code></div>
+	<div class="swatch"><div style="background: #1c1924"></div><strong>Ink</strong><code>#1c1924</code></div>
+	<div class="swatch"><div style="background: #f4eee1"></div><strong>Vellum</strong><code>#f4eee1</code></div>
+	<div class="swatch"><div style="background: #2f45c8"></div><strong>Lapis</strong><code>#2f45c8</code></div>
+	<div class="swatch"><div style="background: #8c9cff"></div><strong>Lapis, on dark</strong><code>#8c9cff</code></div>
+	<div class="swatch"><div style="background: #c4362b"></div><strong>Cinnabar, errors</strong><code>#c4362b</code></div>
+	<div class="swatch"><div style="background: #e8930c"></div><strong>Amber, warnings</strong><code>#e8930c</code></div>
+	<div class="swatch"><div style="background: #b9b1a1"></div><strong>Ash, expired</strong><code>#b9b1a1</code></div>
+</div>
+
+<h2>Type</h2>
+<div class="demo type">
+	<div><span style="font-family: 'Newsreader', serif; font-size: 34px; font-weight: 560; letter-spacing: -.02em">Newsreader</span><span>wordmark and headings</span></div>
+	<div><span style="font-size: 22px">Spline Sans</span><span>body text</span></div>
+	<div><span style="font-family: 'Spline Sans Mono', monospace; font-size: 20px">Spline Sans Mono</span><span>code and templates</span></div>
+</div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kynngi's tilberi</title>
+<meta name="description" content="The tilberi: a character for the kynngi brand concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;600&display=swap">
+<style>
+:root {
+	--night: #121018;
+	--ink: #1c1924;
+	--vellum: #f4eee1;
+	--page: #fbf8f1;
+	--line: #e2d8c3;
+	--muted: #5a5361;
+	--ash: #b9b1a1;
+	--lapis: #2f45c8;
+	--lapis-light: #8c9cff;
+	--coral: #c4362b;
+	--amber: #a35f00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	background: var(--vellum);
+	color: var(--ink);
+	font: 15px/1.5 "Spline Sans", system-ui, sans-serif;
+}
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 4rem; }
+
+h1, h2, h3 { font-family: "Newsreader", serif; font-weight: 600; letter-spacing: -.01em; }
+h2 { font-size: 1.4rem; margin: 2.75rem 0 .25rem; }
+h3 { font-size: 1.1rem; margin: 0; }
+h3 i { font-weight: 400; color: var(--muted); }
+
+.note { color: var(--muted); max-width: 70ch; margin: 0 0 1.25rem; }
+.note a { color: var(--lapis); }
+svg.mark { display: block; }
+code { font-family: "Spline Sans Mono", ui-monospace, Menlo, monospace; }
+
+/* The hero: the tilberi out at night, bobbing as it walks */
+
+.hero { background: radial-gradient(ellipse at 35% 50%, #1d1a2a 0%, var(--night) 65%); color: var(--vellum); padding: 3.5rem 1.5rem; }
+.hero-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 5vw, 4rem); }
+.hero-mark { flex: none; width: clamp(180px, 26vw, 300px); height: auto; animation: bob 1.6s ease-in-out infinite; }
+.hero-text { display: flex; flex-direction: column; gap: 1rem; }
+.wordmark { margin: 0; font-family: "Newsreader", serif; font-size: clamp(72px, 12vw, 150px); font-weight: 560; line-height: .85; letter-spacing: -.035em; }
+.wordmark .ng { color: var(--lapis-light); }
+.hero .tagline { margin: 0; font-size: clamp(18px, 2vw, 24px); color: var(--ash); max-width: 30ch; }
+.sheets { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; font-size: .9rem; }
+.sheets a { color: var(--lapis-light); }
+
+@keyframes bob {
+	0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+	50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) { .hero-mark { animation: none; } }
+@media (max-width: 760px) { .hero-inner { flex-direction: column; text-align: center; } .hero-text { align-items: center; } }
+
+/* The story */
+
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; margin-top: 2.5rem; }
+.story p { margin: 0; max-width: 52ch; }
+.story p:first-child { font-family: "Newsreader", serif; font-size: 1.35rem; line-height: 1.4; }
+@media (max-width: 760px) { .story { grid-template-columns: 1fr; } }
+
+/* Grids of tiles, as on the usages sheet */
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); background: var(--page); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tile { padding: 1.25rem; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
+.tile .big { display: flex; justify-content: center; margin-bottom: .75rem; }
+.tile .small { display: flex; gap: .75rem; align-items: end; justify-content: center; margin-bottom: .9rem; }
+.tile p { color: var(--muted); font-size: .85rem; margin: .25rem 0 0; }
+.tiles.dark { background: var(--night); border-color: var(--night); }
+.dark .tile { color: var(--vellum); box-shadow: 1px 0 0 #2a2633, 0 1px 0 #2a2633; }
+
+.sizes { display: flex; flex-wrap: wrap; align-items: end; gap: 1.5rem; background: var(--page); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem 1.75rem; }
+.sizes figure { margin: 0; display: grid; justify-items: center; gap: .4rem; font-size: .8rem; color: var(--muted); }
+.sizes .on-dark { background: var(--night); border-radius: 8px; padding: .5rem; }
+
+/* Lockups */
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.lockup { display: flex; align-items: center; gap: .6rem; padding: 1.25rem 1.5rem; border-radius: 12px; border: 1px solid var(--line); background: var(--page); }
+.lockup .word { font-family: "Newsreader", serif; font-size: 56px; font-weight: 560; letter-spacing: -.035em; line-height: 1; }
+.lockup .word .ng { color: var(--lapis); }
+.lockup.on-dark { background: var(--night); border-color: var(--night); color: var(--vellum); }
+.lockup.on-dark .word .ng { color: var(--lapis-light); }
+
+/* In use */
+
+.demo { background: var(--page); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1rem; }
+.demo .label { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 .75rem; }
+.fake h2 { margin: 0; font-size: 1.5rem; }
+.ngerr { display: inline-flex; align-items: flex-start; gap: .65rem; max-width: 36rem; vertical-align: middle;
+	padding: .55rem .8rem .6rem .6rem; border-radius: 8px; background: #fbe9e6; border: 1px solid color-mix(in srgb, var(--coral) 35%, transparent);
+	box-shadow: inset 3px 0 0 var(--coral); font: 400 13px/1.45 "Spline Sans", system-ui, sans-serif; color: var(--ink); text-align: left; letter-spacing: 0; }
+.ngerr-kind { font-weight: 700; color: var(--coral); }
+.ngerr-el { font-size: 12px; font-weight: 600; }
+.ngerr-msg { display: block; color: #3a3440; }
+.ngerr-msg b { font-family: "Spline Sans Mono", ui-monospace, monospace; font-size: 12px; }
+
+.expired { display: grid; grid-template-columns: 170px 1fr; gap: 2rem; align-items: center; background: #ece6d8; border-color: #d8cdb5; }
+.expired h3 { font-size: 1.6rem; margin: 0 0 .4rem; }
+.expired p { color: #4e473f; margin: 0 0 1rem; max-width: 46ch; }
+.expired .button { display: inline-block; background: var(--ink); color: var(--vellum); font-weight: 600; text-decoration: none; padding: .55rem 1.1rem; border-radius: 8px; }
+@media (max-width: 40rem) { .expired { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+	<defs>
+<symbol id="t-content" viewBox="0 0 64 64"><g fill="#b3aa98" stroke="#1c1924" stroke-width="1.4"><ellipse cx="25" cy="56.8" rx="3.8" ry="2.2" /><ellipse cx="38.5" cy="56.2" rx="3.8" ry="2.2" /></g><path d="M45 47 C51 49.5 55 55 51.5 58.5 C48.5 61 45.5 57.5 48.8 56.6" fill="none" stroke="#b3aa98" stroke-width="1.8" stroke-linecap="round" /><clipPath id="content-clip"><path d="M48.34 31.70 Q50.10 34.90 48.54 37.93 Q49.59 41.59 47.40 43.85 Q47.65 47.66 45.01 48.96 Q44.44 52.62 41.57 52.86 Q40.22 56.08 37.36 55.24 Q35.34 57.75 32.71 55.89 Q30.18 57.49 28.00 54.77 Q25.18 55.33 23.61 51.97 Q20.73 51.44 19.91 47.71 Q17.19 46.14 17.19 42.34 Q14.85 39.86 15.66 36.30 Q13.90 33.10 15.46 30.07 Q14.41 26.41 16.60 24.15 Q16.35 20.34 18.99 19.04 Q19.56 15.38 22.43 15.14 Q23.78 11.92 26.64 12.76 Q28.66 10.25 31.29 12.11 Q33.82 10.51 36.00 13.23 Q38.82 12.67 40.39 16.03 Q43.27 16.56 44.09 20.29 Q46.81 21.86 46.81 25.66 Q49.15 28.14 48.34 31.70 Z" /></clipPath>
+		<path d="M48.34 31.70 Q50.10 34.90 48.54 37.93 Q49.59 41.59 47.40 43.85 Q47.65 47.66 45.01 48.96 Q44.44 52.62 41.57 52.86 Q40.22 56.08 37.36 55.24 Q35.34 57.75 32.71 55.89 Q30.18 57.49 28.00 54.77 Q25.18 55.33 23.61 51.97 Q20.73 51.44 19.91 47.71 Q17.19 46.14 17.19 42.34 Q14.85 39.86 15.66 36.30 Q13.90 33.10 15.46 30.07 Q14.41 26.41 16.60 24.15 Q16.35 20.34 18.99 19.04 Q19.56 15.38 22.43 15.14 Q23.78 11.92 26.64 12.76 Q28.66 10.25 31.29 12.11 Q33.82 10.51 36.00 13.23 Q38.82 12.67 40.39 16.03 Q43.27 16.56 44.09 20.29 Q46.81 21.86 46.81 25.66 Q49.15 28.14 48.34 31.70 Z" fill="#ddd6c7" />
+		<g clip-path="url(#content-clip)" fill="none" stroke="#b3aa98" stroke-width="1" stroke-linecap="round"><path d="M4 6 C20 9 40 0 60 -6" /><path d="M4 10 C20 13 40 4 60 -2" /><path d="M4 14 C20 17 40 8 60 2" /><path d="M4 18 C20 21 40 12 60 6" /><path d="M4 22 C20 25 40 16 60 10" /><path d="M4 26 C20 29 40 20 60 14" /><path d="M4 30 C20 33 40 24 60 18" /><path d="M4 34 C20 37 40 28 60 22" /><path d="M4 38 C20 41 40 32 60 26" /><path d="M4 42 C20 45 40 36 60 30" /><path d="M4 46 C20 49 40 40 60 34" /><path d="M4 50 C20 53 40 44 60 38" /><path d="M4 54 C20 57 40 48 60 42" /><path d="M4 58 C20 61 40 52 60 46" /><path d="M4 62 C20 65 40 56 60 50" /><path d="M4 66 C20 69 40 60 60 54" /><path d="M4 70 C20 73 40 64 60 58" /><path d="M4 74 C20 77 40 68 60 62" /><path d="M4 78 C20 81 40 72 60 66" /><path d="M4 82 C20 85 40 76 60 70" /></g>
+		<path d="M48.34 31.70 Q50.10 34.90 48.54 37.93 Q49.59 41.59 47.40 43.85 Q47.65 47.66 45.01 48.96 Q44.44 52.62 41.57 52.86 Q40.22 56.08 37.36 55.24 Q35.34 57.75 32.71 55.89 Q30.18 57.49 28.00 54.77 Q25.18 55.33 23.61 51.97 Q20.73 51.44 19.91 47.71 Q17.19 46.14 17.19 42.34 Q14.85 39.86 15.66 36.30 Q13.90 33.10 15.46 30.07 Q14.41 26.41 16.60 24.15 Q16.35 20.34 18.99 19.04 Q19.56 15.38 22.43 15.14 Q23.78 11.92 26.64 12.76 Q28.66 10.25 31.29 12.11 Q33.82 10.51 36.00 13.23 Q38.82 12.67 40.39 16.03 Q43.27 16.56 44.09 20.29 Q46.81 21.86 46.81 25.66 Q49.15 28.14 48.34 31.70 Z" fill="none" stroke="#1c1924" stroke-width="1.8" stroke-linejoin="round" /><ellipse cx="25.5" cy="29" rx="4.6" ry="5.4" fill="#1c1924" /><ellipse cx="38.5" cy="27.8" rx="4.6" ry="5.4" fill="#1c1924" /><circle cx="26.0" cy="29.8" r="2.5" fill="#8c9cff" /><circle cx="26.8" cy="29.0" r="0.75" fill="#fff" /><circle cx="39.0" cy="28.6" r="2.5" fill="#8c9cff" /><circle cx="39.8" cy="27.8" r="0.75" fill="#fff" /><path d="M19.7 22.1 L19.7 24.200000000000003 L31.3 26.800000000000004 L31.3 22.1 Z" fill="#ddd6c7" /><path d="M19.7 24.200000000000003 L31.3 26.800000000000004" stroke="#b3aa98" stroke-width="1.1" stroke-linecap="round" /><path d="M44.3 20.9 L44.3 23.0 L32.7 25.6 L32.7 20.9 Z" fill="#ddd6c7" /><path d="M44.3 23.0 L32.7 25.6" stroke="#b3aa98" stroke-width="1.1" stroke-linecap="round" /><g fill="none" stroke="#2f45c8" stroke-width="1.1" stroke-linecap="round" transform="rotate(-14 23 47)"><path d="M23 42.5 V50 M23 44.5 L21 42.5 M23 44.5 L25 42.5 M23 46.5 L25.6 45.2" /></g></symbol>
+<symbol id="t-fetched" viewBox="0 0 64 64"><circle cx="32" cy="34" r="29" fill="#8c9cff" fill-opacity=".14" /><g fill="#b3aa98" stroke="#1c1924" stroke-width="1.4"><ellipse cx="25" cy="56.8" rx="3.8" ry="2.2" /><ellipse cx="38.5" cy="56.2" rx="3.8" ry="2.2" /></g><clipPath id="fetched-clip"><path d="M48.34 31.70 Q50.10 34.90 48.54 37.93 Q49.59 41.59 47.40 43.85 Q47.65 47.66 45.01 48.96 Q44.44 52.62 41.57 52.86 Q40.22 56.08 37.36 55.24 Q35.34 57.75 32.71 55.89 Q30.18 57.49 28.00 54.77 Q25.18 55.33 23.61 51.97 Q20.73 51.44 19.91 47.71 Q17.19 46.14 17.19 42.34 Q14.85 39.86 15.66 36.30 Q13.90 33.10 15.46 30.07 Q14.41 26.41 16.60 24.15 Q16.35 20.34 18.99 19.04 Q19.56 15.38 22.43 15.14 Q23.78 11.92 26.64 12.76 Q28.66 10.25 31.29 12.11 Q33.82 10.51 36.00 13.23 Q38.82 12.67 40.39 16.03 Q43.27 16.56 44.09 20.29 Q46.81 21.86 46.81 25.66 Q49.15 28.14 48.34 31.70 Z" /></clipPath>
+		<path d="M48.34 31.70 Q50.10 34.90 48.54 37.93 Q49.59 41.59 47.40 43.85 Q47.65 47.66 45.01 48.96 Q44.44 52.62 41.57 52.86 Q40.22 56.08 37.36 55.24 Q35.34 57.75 32.71 55.89 Q30.18 57.49 28.00 54.77 Q25.18 55.33 23.61 51.97 Q20.73 51.44 19.91 47.71 Q17.19 46.14 17.19 42.34 Q14.85 39.86 15.66 36.30 Q13.90 33.10 15.46 30.07 Q14.41 26.41 16.60 24.15 Q16.35 20.34 18.99 19.04 Q19.56 15.38 22.43 15.14 Q23.78 11.92 26.64 12.76 Q28.66 10.25 31.29 12.11 Q33.82 10.51 36.00 13.23 Q38.82 12.67 40.39 16.03 Q43.27 16.56 44.09 20.29 Q46.81 21.86 46.81 25.66 Q49.15 28.14 48.34 31.70 Z" fill="#ddd6c7" />
+		<g clip-path="url(#fetched-clip)" fill="none" stroke="#b3aa98" stroke-width="1" stroke-linecap="round"><path d="M4 6 C20 9 40 0 60 -6" /><path d="M4 10 C20 13 40 4 60 -2" /><path d="M4 14 C20 17 40 8 60 2" /><path d="M4 18 C20 21 40 12 60 6" /><path d="M4 22 C20 25 40 16 60 10" /><path d="M4 26 C20 29 40 20 60 14" /><path d="M4 30 C20 33 40 24 60 18" /><path d="M4 34 C20 37 40 28 60 22" /><path d="M4 38 C20 41 40 32 60 26" /><path d="M4 42 C20 45 40 36 60 30" /><path d="M4 46 C20 49 40 40 60 34" /><path d="M4 50 C20 53 40 44 60 38" /><path d="M4 54 C20 57 40 48 60 42" /><path d="M4 58 C20 61 40 52 60 46" /><path d="M4 62 C20 65 40 56 60 50" /><path d="M4 66 C20 69 40 60 60 54" /><path d="M4 70 C20 73 40 64 60 58" /><path d="M4 74 C20 77 40 68 60 62" /><path d="M4 78 C20 81 40 72 60 66" /><path d="M4 82 C20 85 40 76 60 70" /></g>
+		<path d="M48.34 31.70 Q50.10 34.90 48.54 37.93 Q49.59 41.59 47.40 43.85 Q47.65 47.66 45.01 48.96 Q44.44 52.62 41.57 52.86 Q40.22 56.08 37.36 55.24 Q35.34 57.75 32.71 55.89 Q30.18 57.49 28.00 54.77 Q25.18 55.33 23.61 51.97 Q20.73 51.44 19.91 47.71 Q17.19 46.14 17.19 42.34 Q14.85 39.86 15.66 36.30 Q13.90 33.10 15.46 30.07 Q14.41 26.41 16.60 24.15 Q16.35 20.34 18.99 19.04 Q19.56 15.38 22.43 15.14 Q23.78 11.92 26.64 12.76 Q28.66 10.25 31.29 12.11 Q33.82 10.51 36.00 13.23 Q38.82 12.67 40.39 16.03 Q43.27 16.56 44.09 20.29 Q46.81 21.86 46.81 25.66 Q49.15 28.14 48.34 31.70 Z" fill="none" stroke="#1c1924" stroke-width="1.8" stroke-linejoin="round" /><ellipse cx="25.5" cy="29" rx="4.6" ry="5.4" fill="#1c1924" /><ellipse cx="38.5" cy="27.8" rx="4.6" ry="5.4" fill="#1c1924" /><path d="M22.5 30.6 Q25.5 26.4 28.5 30.6" fill="none" stroke="#8c9cff" stroke-width="2" stroke-linecap="round" /><path d="M35.5 29.400000000000002 Q38.5 25.2 41.5 29.400000000000002" fill="none" stroke="#8c9cff" stroke-width="2" stroke-linecap="round" /><g fill="none" stroke="#2f45c8" stroke-width="1.1" stroke-linecap="round" transform="rotate(-14 23 47)"><path d="M23 42.5 V50 M23 44.5 L21 42.5 M23 44.5 L25 42.5 M23 46.5 L25.6 45.2" /></g><path d="M47.5 40.5 C49 35.5 55 35.5 56.5 40.5" fill="none" stroke="#1c1924" stroke-width="1.3" />
+		<path d="M46 41 L58 41 L56.6 52 L47.4 52 Z" fill="#2f45c8" stroke="#1c1924" stroke-width="1.4" stroke-linejoin="round" />
+		<ellipse cx="52" cy="41.3" rx="5.6" ry="1.3" fill="#fbf8f1" stroke="#1c1924" stroke-width="1" /></symbol>
+<symbol id="t-wary" viewBox="0 0 64 64"><g fill="#b3aa98" stroke="#1c1924" stroke-width="1.4"><ellipse cx="25" cy="56.8" rx="3.8" ry="2.2" /><ellipse cx="38.5" cy="56.2" rx="3.8" ry="2.2" /></g><path d="M45 47 C51 49.5 55 55 51.5 58.5 C48.5 61 45.5 57.5 48.8 56.6" fill="none" stroke="#b3aa98" stroke-width="1.8" stroke-linecap="round" /><path d="M33 12.6 C33.5 8 30 7 31.5 3.5 C32.5 1.5 35 2 34.6 4" fill="none" stroke="#b3aa98" stroke-width="1.6" stroke-linecap="round" /><clipPath id="wary-clip"><path d="M48.34 31.70 Q50.10 34.90 48.54 37.93 Q49.59 41.59 47.40 43.85 Q47.65 47.66 45.01 48.96 Q44.44 52.62 41.57 52.86 Q40.22 56.08 37.36 55.24 Q35.34 57.75 32.71 55.89 Q30.18 57.49 28.00 54.77 Q25.18 55.33 23.61 51.97 Q20.73 51.44 19.91 47.71 Q17.19 46.14 17.19 42.34 Q14.85 39.86 15.66 36.30 Q13.90 33.10 15.46 30.07 Q14.41 26.41 16.60 24.15 Q16.35 20.34 18.99 19.04 Q19.56 15.38 22.43 15.14 Q23.78 11.92 26.64 12.76 Q28.66 10.25 31.29 12.11 Q33.82 10.51 36.00 13.23 Q38.82 12.67 40.39 16.03 Q43.27 16.56 44.09 20.29 Q46.81 21.86 46.81 25.66 Q49.15 28.14 48.34 31.70 Z" /></clipPath>
+		<path d="M48.34 31.70 Q50.10 34.90 48.54 37.93 Q49.59 41.59 47.40 43.85 Q47.65 47.66 45.01 48.96 Q44.44 52.62 41.57 52.86 Q40.22 56.08 37.36 55.24 Q35.34 57.75 32.71 55.89 Q30.18 57.49 28.00 54.77 Q25.18 55.33 23.61 51.97 Q20.73 51.44 19.91 47.71 Q17.19 46.14 17.19 42.34 Q14.85 39.86 15.66 36.30 Q13.90 33.10 15.46 30.07 Q14.41 26.41 16.60 24.15 Q16.35 20.34 18.99 19.04 Q19.56 15.38 22.43 15.14 Q23.78 11.92 26.64 12.76 Q28.66 10.25 31.29 12.11 Q33.82 10.51 36.00 13.23 Q38.82 12.67 40.39 16.03 Q43.27 16.56 44.09 20.29 Q46.81 21.86 46.81 25.66 Q49.15 28.14 48.34 31.70 Z" fill="#ddd6c7" />
+		<g clip-path="url(#wary-clip)" fill="none" stroke="#b3aa98" stroke-width="1" stroke-linecap="round"><path d="M4 6 C20 9 40 0 60 -6" /><path d="M4 10 C20 13 40 4 60 -2" /><path d="M4 14 C20 17 40 8 60 2" /><path d="M4 18 C20 21 40 12 60 6" /><path d="M4 22 C20 25 40 16 60 10" /><path d="M4 26 C20 29 40 20 60 14" /><path d="M4 30 C20 33 40 24 60 18" /><path d="M4 34 C20 37 40 28 60 22" /><path d="M4 38 C20 41 40 32 60 26" /><path d="M4 42 C20 45 40 36 60 30" /><path d="M4 46 C20 49 40 40 60 34" /><path d="M4 50 C20 53 40 44 60 38" /><path d="M4 54 C20 57 40 48 60 42" /><path d="M4 58 C20 61 40 52 60 46" /><path d="M4 62 C20 65 40 56 60 50" /><path d="M4 66 C20 69 40 60 60 54" /><path d="M4 70 C20 73 40 64 60 58" /><path d="M4 74 C20 77 40 68 60 62" /><path d="M4 78 C20 81 40 72 60 66" /><path d="M4 82 C20 85 40 76 60 70" /></g>
+		<path d="M48.34 31.70 Q50.10 34.90 48.54 37.93 Q49.59 41.59 47.40 43.85 Q47.65 47.66 45.01 48.96 Q44.44 52.62 41.57 52.86 Q40.22 56.08 37.36 55.24 Q35.34 57.75 32.71 55.89 Q30.18 57.49 28.00 54.77 Q25.18 55.33 23.61 51.97 Q20.73 51.44 19.91 47.71 Q17.19 46.14 17.19 42.34 Q14.85 39.86 15.66 36.30 Q13.90 33.10 15.46 30.07 Q14.41 26.41 16.60 24.15 Q16.35 20.34 18.99 19.04 Q19.56 15.38 22.43 15.14 Q23.78 11.92 26.64 12.76 Q28.66 10.25 31.29 12.11 Q33.82 10.51 36.00 13.23 Q38.82 12.67 40.39 16.03 Q43.27 16.56 44.09 20.29 Q46.81 21.86 46.81 25.66 Q49.15 28.14 48.34 31.70 Z" fill="none" stroke="#1c1924" stroke-width="1.8" stroke-linejoin="round" /><ellipse cx="25.5" cy="29" rx="4.6" ry="5.4" fill="#1c1924" /><ellipse cx="38.5" cy="27.8" rx="4.6" ry="5.4" fill="#1c1924" /><circle cx="25.5" cy="29" r="1.7" fill="#e8930c" /><circle cx="26.3" cy="28.2" r="0.51" fill="#fff" /><circle cx="38.5" cy="27.8" r="1.7" fill="#e8930c" /><circle cx="39.3" cy="27.0" r="0.51" fill="#fff" /><g fill="none" stroke="#2f45c8" stroke-width="1.1" stroke-linecap="round" transform="rotate(-14 23 47)"><path d="M23 42.5 V50 M23 44.5 L21 42.5 M23 44.5 L25 42.5 M23 46.5 L25.6 45.2" /></g><path d="M52 13 L53.2 16.6 L56.8 17.8 L53.2 19 L52 22.6 L50.8 19 L47.2 17.8 L50.8 16.6 Z" fill="#e8930c" /></symbol>
+<symbol id="t-unravelled" viewBox="0 0 64 64"><g fill="#b3aa98" stroke="#1c1924" stroke-width="1.4"><ellipse cx="23" cy="55.5" rx="3.6" ry="2.1" transform="rotate(14 23 55.5)" /><ellipse cx="35" cy="57.5" rx="3.6" ry="2.1" /></g><g fill="none" stroke="#b3aa98" stroke-width="1.8" stroke-linecap="round">
+		<path d="M40 25 C48 18 58 22 54 30 C50 37 42 30 48 26 C54 22 60 30 57 38 C54 46 60 52 56 58" />
+		<path d="M20 30 C12 26 8 34 13 37 C17 40 18 33 14 33" />
+	</g><clipPath id="unravelled-clip"><path d="M44.58 41.39 Q44.91 44.91 42.32 46.99 Q41.61 50.57 38.68 51.51 Q37.04 54.70 34.13 54.40 Q31.73 56.83 29.19 55.31 Q26.34 56.68 24.47 54.13 Q21.51 54.28 20.54 51.01 Q17.83 49.91 17.87 46.32 Q15.73 44.11 16.79 40.62 Q15.48 37.57 17.42 34.61 Q17.09 31.09 19.68 29.01 Q20.39 25.43 23.32 24.49 Q24.96 21.30 27.87 21.60 Q30.27 19.17 32.81 20.69 Q35.66 19.32 37.53 21.87 Q40.49 21.72 41.46 24.99 Q44.17 26.09 44.13 29.68 Q46.27 31.89 45.21 35.38 Q46.52 38.43 44.58 41.39 Z" /></clipPath>
+		<path d="M44.58 41.39 Q44.91 44.91 42.32 46.99 Q41.61 50.57 38.68 51.51 Q37.04 54.70 34.13 54.40 Q31.73 56.83 29.19 55.31 Q26.34 56.68 24.47 54.13 Q21.51 54.28 20.54 51.01 Q17.83 49.91 17.87 46.32 Q15.73 44.11 16.79 40.62 Q15.48 37.57 17.42 34.61 Q17.09 31.09 19.68 29.01 Q20.39 25.43 23.32 24.49 Q24.96 21.30 27.87 21.60 Q30.27 19.17 32.81 20.69 Q35.66 19.32 37.53 21.87 Q40.49 21.72 41.46 24.99 Q44.17 26.09 44.13 29.68 Q46.27 31.89 45.21 35.38 Q46.52 38.43 44.58 41.39 Z" fill="#ddd6c7" />
+		<g clip-path="url(#unravelled-clip)" fill="none" stroke="#b3aa98" stroke-width="1" stroke-linecap="round"><path d="M4 6 C20 9 40 3 60 0" /><path d="M4 10 C20 13 40 7 60 4" /><path d="M4 14 C20 17 40 11 60 8" /><path d="M4 18 C20 21 40 15 60 12" /><path d="M4 22 C20 25 40 19 60 16" /><path d="M4 26 C20 29 40 23 60 20" /><path d="M4 30 C20 33 40 27 60 24" /><path d="M4 34 C20 37 40 31 60 28" /><path d="M4 38 C20 41 40 35 60 32" /><path d="M4 42 C20 45 40 39 60 36" /><path d="M4 46 C20 49 40 43 60 40" /><path d="M4 50 C20 53 40 47 60 44" /><path d="M4 54 C20 57 40 51 60 48" /><path d="M4 58 C20 61 40 55 60 52" /><path d="M4 62 C20 65 40 59 60 56" /><path d="M4 66 C20 69 40 63 60 60" /><path d="M4 70 C20 73 40 67 60 64" /><path d="M4 74 C20 77 40 71 60 68" /><path d="M4 78 C20 81 40 75 60 72" /><path d="M4 82 C20 85 40 79 60 76" /></g>
+		<path d="M44.58 41.39 Q44.91 44.91 42.32 46.99 Q41.61 50.57 38.68 51.51 Q37.04 54.70 34.13 54.40 Q31.73 56.83 29.19 55.31 Q26.34 56.68 24.47 54.13 Q21.51 54.28 20.54 51.01 Q17.83 49.91 17.87 46.32 Q15.73 44.11 16.79 40.62 Q15.48 37.57 17.42 34.61 Q17.09 31.09 19.68 29.01 Q20.39 25.43 23.32 24.49 Q24.96 21.30 27.87 21.60 Q30.27 19.17 32.81 20.69 Q35.66 19.32 37.53 21.87 Q40.49 21.72 41.46 24.99 Q44.17 26.09 44.13 29.68 Q46.27 31.89 45.21 35.38 Q46.52 38.43 44.58 41.39 Z" fill="none" stroke="#1c1924" stroke-width="1.8" stroke-linejoin="round" /><ellipse cx="25" cy="34.5" rx="4.2" ry="4.8" fill="#1c1924" /><path d="M23.2 32.7 L26.8 36.3 M26.8 32.7 L23.2 36.3" stroke="#c4362b" stroke-width="1.6" stroke-linecap="round" /><ellipse cx="36" cy="32.5" rx="4.2" ry="4.8" fill="#1c1924" /><path d="M34.2 30.7 L37.8 34.3 M37.8 30.7 L34.2 34.3" stroke="#c4362b" stroke-width="1.6" stroke-linecap="round" /><g transform="rotate(14 32 47)"><g fill="none" stroke="#c4362b" stroke-width="1.1" stroke-linecap="round" transform="rotate(-14 23 47)"><path d="M23 42.5 V50 M23 44.5 L21 42.5 M23 44.5 L25 42.5 M23 46.5 L25.6 45.2" /></g></g></symbol>
+<symbol id="t-unwound" viewBox="0 0 64 64"><path d="M53 52 C58 52 60 56 56 58.5" fill="none" stroke="#b9b1a1" stroke-width="1.6" stroke-linecap="round" /><path d="M37 44 C38.5 39 42 35.5 47 34" fill="none" stroke="#8f877a" stroke-width="4.4" stroke-linecap="round" /><circle cx="47.6" cy="33.8" r="2.6" fill="#f3efe6" stroke="#8f877a" stroke-width="1" /><path d="M37 44 C38.5 39 42 35.5 47 34" fill="none" stroke="#f3efe6" stroke-width="2.4" stroke-linecap="round" /><clipPath id="unwound-clip"><path d="M54.00 50.00 Q56.34 51.58 52.92 52.78 Q53.95 54.58 49.80 55.29 Q49.42 57.13 44.93 57.28 Q43.19 58.98 38.80 58.56 Q35.85 59.96 32.00 59.00 Q28.15 59.96 25.20 58.56 Q20.81 58.98 19.07 57.28 Q14.58 57.13 14.20 55.29 Q10.05 54.58 11.08 52.78 Q7.66 51.58 10.00 50.00 Q7.66 48.42 11.08 47.22 Q10.05 45.42 14.20 44.71 Q14.58 42.87 19.07 42.72 Q20.81 41.02 25.20 41.44 Q28.15 40.04 32.00 41.00 Q35.85 40.04 38.80 41.44 Q43.19 41.02 44.93 42.72 Q49.42 42.87 49.80 44.71 Q53.95 45.42 52.92 47.22 Q56.34 48.42 54.00 50.00 Z" /></clipPath>
+		<path d="M54.00 50.00 Q56.34 51.58 52.92 52.78 Q53.95 54.58 49.80 55.29 Q49.42 57.13 44.93 57.28 Q43.19 58.98 38.80 58.56 Q35.85 59.96 32.00 59.00 Q28.15 59.96 25.20 58.56 Q20.81 58.98 19.07 57.28 Q14.58 57.13 14.20 55.29 Q10.05 54.58 11.08 52.78 Q7.66 51.58 10.00 50.00 Q7.66 48.42 11.08 47.22 Q10.05 45.42 14.20 44.71 Q14.58 42.87 19.07 42.72 Q20.81 41.02 25.20 41.44 Q28.15 40.04 32.00 41.00 Q35.85 40.04 38.80 41.44 Q43.19 41.02 44.93 42.72 Q49.42 42.87 49.80 44.71 Q53.95 45.42 52.92 47.22 Q56.34 48.42 54.00 50.00 Z" fill="#e6e0d3" />
+		<g clip-path="url(#unwound-clip)" fill="none" stroke="#cdc5b5" stroke-width="1" stroke-linecap="round"><path d="M4 6 C20 9 40 5 60 4" /><path d="M4 9 C20 12 40 8 60 7" /><path d="M4 12 C20 15 40 11 60 10" /><path d="M4 15 C20 18 40 14 60 13" /><path d="M4 18 C20 21 40 17 60 16" /><path d="M4 21 C20 24 40 20 60 19" /><path d="M4 24 C20 27 40 23 60 22" /><path d="M4 27 C20 30 40 26 60 25" /><path d="M4 30 C20 33 40 29 60 28" /><path d="M4 33 C20 36 40 32 60 31" /><path d="M4 36 C20 39 40 35 60 34" /><path d="M4 39 C20 42 40 38 60 37" /><path d="M4 42 C20 45 40 41 60 40" /><path d="M4 45 C20 48 40 44 60 43" /><path d="M4 48 C20 51 40 47 60 46" /><path d="M4 51 C20 54 40 50 60 49" /><path d="M4 54 C20 57 40 53 60 52" /><path d="M4 57 C20 60 40 56 60 55" /><path d="M4 60 C20 63 40 59 60 58" /><path d="M4 63 C20 66 40 62 60 61" /><path d="M4 66 C20 69 40 65 60 64" /><path d="M4 69 C20 72 40 68 60 67" /><path d="M4 72 C20 75 40 71 60 70" /><path d="M4 75 C20 78 40 74 60 73" /><path d="M4 78 C20 81 40 77 60 76" /><path d="M4 81 C20 84 40 80 60 79" /></g>
+		<path d="M54.00 50.00 Q56.34 51.58 52.92 52.78 Q53.95 54.58 49.80 55.29 Q49.42 57.13 44.93 57.28 Q43.19 58.98 38.80 58.56 Q35.85 59.96 32.00 59.00 Q28.15 59.96 25.20 58.56 Q20.81 58.98 19.07 57.28 Q14.58 57.13 14.20 55.29 Q10.05 54.58 11.08 52.78 Q7.66 51.58 10.00 50.00 Q7.66 48.42 11.08 47.22 Q10.05 45.42 14.20 44.71 Q14.58 42.87 19.07 42.72 Q20.81 41.02 25.20 41.44 Q28.15 40.04 32.00 41.00 Q35.85 40.04 38.80 41.44 Q43.19 41.02 44.93 42.72 Q49.42 42.87 49.80 44.71 Q53.95 45.42 52.92 47.22 Q56.34 48.42 54.00 50.00 Z" fill="none" stroke="#8f877a" stroke-width="1.8" stroke-linejoin="round" /><path d="M23 47.5 Q26 49.7 29 47.5" fill="none" stroke="#1c1924" stroke-width="1.5" stroke-linecap="round" /><path d="M35 47.5 Q38 49.7 41 47.5" fill="none" stroke="#1c1924" stroke-width="1.5" stroke-linecap="round" /></symbol>
+	</defs>
+</svg>
+
+<header class="hero">
+	<div class="hero-inner">
+		<svg class="hero-mark" viewBox="0 0 64 64" role="img" aria-label="The tilberi: a ball of grey wool with glowing eyes, on little feet"><use href="#t-content" /></svg>
+		<div class="hero-text">
+			<h1 class="wordmark">kyn<span class="ng">ng</span>i</h1>
+			<p class="tagline">A component-based Java web framework.</p>
+			<nav class="sheets"><a href="galdramadur.html">The sorcerer</a> <a href="index.html">The stave</a> <a href="usages.html">Stave usages</a></nav>
+		</div>
+	</div>
+</header>
+
+<main>
+<div class="story">
+	<p>The tilberi is a witch's familiar from Icelandic folklore. She makes it herself, from a rib wound in grey wool, and brings it to life with a spell.</p>
+	<p>Then it works for her: it runs about the country fetching milk from other people's sheep and brings it home. A thing you make, that goes and fetches for you. A good animal for a framework, and a little grim, in the way old folklore is. Its maker's mark, the stave, is drawn on its wool.</p>
+</div>
+
+<h2>Moods</h2>
+<p class="note">Five moods, matched to the states the <a href="usages.html">stave sheet</a> uses. At 128, 32 and 20 pixels.</p>
+<div class="tiles">
+	<div class="tile">
+		<div class="big"><svg class="mark" width="128" height="128" role="img" aria-label="The tilberi, content"><use href="#t-content" /></svg></div>
+		<div class="small"><svg class="mark" width="32" height="32" aria-hidden="true"><use href="#t-content" /></svg><svg class="mark" width="20" height="20" aria-hidden="true"><use href="#t-content" /></svg></div>
+		<h3>Content <i>sáttur</i></h3>
+		<p>At rest. The mark: wound tight, glaring out from under its wool.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" width="128" height="128" role="img" aria-label="The tilberi, fetched"><use href="#t-fetched" /></svg></div>
+		<div class="small"><svg class="mark" width="32" height="32" aria-hidden="true"><use href="#t-fetched" /></svg><svg class="mark" width="20" height="20" aria-hidden="true"><use href="#t-fetched" /></svg></div>
+		<h3>Fetched <i>búinn að sækja</i></h3>
+		<p>Success. Back with a full pail, eyes creased with pleasure.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" width="128" height="128" role="img" aria-label="The tilberi, wary"><use href="#t-wary" /></svg></div>
+		<div class="small"><svg class="mark" width="32" height="32" aria-hidden="true"><use href="#t-wary" /></svg><svg class="mark" width="20" height="20" aria-hidden="true"><use href="#t-wary" /></svg></div>
+		<h3>Wary <i>var um sig</i></h3>
+		<p>A warning. Eyes wide, a strand standing up: something's off, but it still works.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" width="128" height="128" role="img" aria-label="The tilberi, unravelled"><use href="#t-unravelled" /></svg></div>
+		<div class="small"><svg class="mark" width="32" height="32" aria-hidden="true"><use href="#t-unravelled" /></svg><svg class="mark" width="20" height="20" aria-hidden="true"><use href="#t-unravelled" /></svg></div>
+		<h3>Unravelled <i>rakinn upp</i></h3>
+		<p>An error. Coming undone, yarn looping off it, eyes gone red.</p>
+	</div>
+	<div class="tile">
+		<div class="big"><svg class="mark" width="128" height="128" role="img" aria-label="The tilberi, unwound"><use href="#t-unwound" /></svg></div>
+		<div class="small"><svg class="mark" width="32" height="32" aria-hidden="true"><use href="#t-unwound" /></svg><svg class="mark" width="20" height="20" aria-hidden="true"><use href="#t-unwound" /></svg></div>
+		<h3>Unwound <i>útrakinn</i></h3>
+		<p>Expired. Wound down to a heap, eyes shut, its rib showing.</p>
+	</div>
+</div>
+<div class="tiles dark" style="margin-top: 1rem">
+	<div class="tile"><div class="big"><svg class="mark" width="88" height="88" aria-hidden="true"><use href="#t-content" /></svg></div><h3>Content</h3></div>
+	<div class="tile"><div class="big"><svg class="mark" width="88" height="88" aria-hidden="true"><use href="#t-fetched" /></svg></div><h3>Fetched</h3></div>
+	<div class="tile"><div class="big"><svg class="mark" width="88" height="88" aria-hidden="true"><use href="#t-wary" /></svg></div><h3>Wary</h3></div>
+	<div class="tile"><div class="big"><svg class="mark" width="88" height="88" aria-hidden="true"><use href="#t-unravelled" /></svg></div><h3>Unravelled</h3></div>
+	<div class="tile"><div class="big"><svg class="mark" width="88" height="88" aria-hidden="true"><use href="#t-unwound" /></svg></div><h3>Unwound</h3></div>
+</div>
+
+<h2>Small</h2>
+<p class="note">Glowing eyes in a ball of wool still read at favicon size. The stave on its side drops out, as it should.</p>
+<div class="sizes">
+	<figure><svg class="mark" width="64" height="64" aria-hidden="true"><use href="#t-content" /></svg><figcaption>64</figcaption></figure>
+	<figure><svg class="mark" width="32" height="32" aria-hidden="true"><use href="#t-content" /></svg><figcaption>32</figcaption></figure>
+	<figure><svg class="mark" width="16" height="16" aria-hidden="true"><use href="#t-content" /></svg><figcaption>16</figcaption></figure>
+	<figure><span class="on-dark"><svg class="mark" width="32" height="32" aria-hidden="true"><use href="#t-content" /></svg></span><figcaption>32, dark</figcaption></figure>
+	<figure><span class="on-dark"><svg class="mark" width="16" height="16" aria-hidden="true"><use href="#t-content" /></svg></span><figcaption>16, dark</figcaption></figure>
+</div>
+
+<h2>Lockups</h2>
+<p class="note">The tilberi stands beside the wordmark the way the stave did.</p>
+<div class="two">
+	<div class="lockup on-dark"><svg class="mark" width="72" height="72" aria-hidden="true"><use href="#t-content" /></svg><span class="word">kyn<span class="ng">ng</span>i</span></div>
+	<div class="lockup"><svg class="mark" width="72" height="72" aria-hidden="true"><use href="#t-content" /></svg><span class="word">kyn<span class="ng">ng</span>i</span></div>
+</div>
+
+<h2>In use</h2>
+<div class="demo"><p class="label">Inline, where the error happened</p>
+<div class="fake"><h2>Hello <span class="ngerr"><svg class="mark" width="32" height="32" aria-hidden="true"><use href="#t-unravelled" /></svg><span><span class="ngerr-kind">Unknown key</span> <code class="ngerr-el">&lt;wo:str&gt;</code><span class="ngerr-msg">While resolving keypath 'user.nmae': Unable to resolve key 'nmae' against class 'app.User'. Did you mean '<b>name</b>'?</span></span></span></h2></div></div>
+<div class="demo expired"><svg class="mark" width="170" height="170" aria-hidden="true"><use href="#t-unwound" /></svg><div>
+<h3>This page has come undone</h3><p>It unwound itself while you were away, and the page you were on is gone. Start again from the front page.</p><a class="button" href="#">Start again</a></div></div>
+</main>
+
+</body>
+</html>
