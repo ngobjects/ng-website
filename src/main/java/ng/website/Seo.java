@@ -51,6 +51,11 @@ public class Seo {
 			return new Meta( SITE_NAME + ": a Java web framework", SITE_DESCRIPTION, "website", true );
 		}
 
+		// The live room changes from minute to minute, and what's said there isn't ours to have indexed
+		if( path.equals( "/live" ) ) {
+			return new Meta( "Baðstofan · " + SITE_NAME, "A live room on the site, fed by server-sent events from an " + SITE_NAME + " route.", "website", false );
+		}
+
 		for( final Page page : Page.allPages() ) {
 			if( page.url().equals( path ) ) {
 				final String description = page.description() != null ? page.description() : SITE_DESCRIPTION;

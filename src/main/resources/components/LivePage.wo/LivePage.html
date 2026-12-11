@@ -1,0 +1,64 @@
+<wo:WrapperComponent>
+	<wo:container elementName="div" class="live" data-after="$lastMessageID">
+		<h1>Baðstofan</h1>
+		<p class="live-lede">A live room. On Icelandic farms, the baðstofa was where everyone gathered in the evening to work, talk and read aloud. This one is a single page, and everything that moves on it comes from the server over one stream of <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">server-sent events</a>. Say something, and everyone here sees it as you send it.</p>
+
+		<p class="live-status"><span class="live-dot" aria-hidden="true"></span> <span data-live="state">Connecting…</span> · <strong data-live="here"><wo:str value="$here" /></strong> here now</p>
+
+		<div class="live-grid">
+			<section class="live-room" aria-label="The room">
+				<ol class="live-log" aria-live="polite"><wo:repetition list="$messages" item="$currentMessage"><wo:LiveMessage message="$currentMessage" /></wo:repetition></ol>
+				<p class="live-empty">Nobody's said anything since the server last started. Go first.</p>
+
+				<form class="live-say" action="/live/say" method="post">
+					<input type="text" name="name" maxlength="24" placeholder="Your name" aria-label="Your name" autocomplete="nickname" />
+					<input type="text" name="text" maxlength="280" placeholder="Say something" aria-label="Message" required="required" autocomplete="off" />
+					<button type="submit" class="button">Say</button>
+				</form>
+				<p class="live-note" data-live="note" role="status"></p>
+
+				<div class="live-reactions" role="group" aria-label="Reactions">
+					<wo:repetition list="$reactions" item="$currentReaction">
+						<wo:container elementName="button" type="button" data-reaction="$currentReaction.key" title="$currentReaction.label" aria-label="$currentReaction.label"><span class="live-emoji"><wo:str value="$currentReaction.emoji" /></span> <wo:container elementName="span" class="live-count" data-count="$currentReaction.key">0</wo:container></wo:container>
+					</wo:repetition>
+				</div>
+			</section>
+
+			<section class="live-server" aria-label="The server">
+				<h2>The server, live</h2>
+				<dl class="live-stats">
+					<div><dt>Up</dt><dd data-pulse="uptime">–</dd></div>
+					<div><dt>Here</dt><dd><span data-pulse="here"><wo:str value="$here" /></span> <small>of <wo:str value="$maxHere" /></small></dd></div>
+					<div><dt>Threads</dt><dd data-pulse="threads">–</dd></div>
+					<div><dt>Load</dt><dd data-pulse="load">–</dd></div>
+					<div><dt>Events sent</dt><dd data-pulse="events">–</dd></div>
+					<div><dt>Streams opened</dt><dd data-pulse="streams">–</dd></div>
+				</dl>
+				<div class="live-heap">
+					<p><span>Heap</span> <span data-pulse="heap">–</span></p>
+					<svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline data-live="spark" points="" /></svg>
+				</div>
+
+				<h2>On the wire</h2>
+				<p class="live-small">The last few events, as the browser received them.</p>
+				<pre class="live-wire"><code data-live="wire"></code></pre>
+			</section>
+		</div>
+
+		<div class="live-float" aria-hidden="true"></div>
+
+		<h2>How it's made</h2>
+		<p>Each visitor's browser opens an <code>EventSource</code> on <code>/live/stream</code>. The route answers with a streaming response that has no length, so the adaptor sends whatever's read from its stream as it arrives, until the stream ends:</p>
+		<pre><code class="language-java">final Listener listener = new Listener(); // An InputStream over a queue of events
+_listeners.add( listener );
+
+final NGResponse response = NGResponses.streaming( listener );
+response.setHeader( "Content-Type", "text/event-stream; charset=utf-8" );
+return response;</code></pre>
+		<p>Messages are rendered once, by a component, and the same HTML goes to everyone:</p>
+		<pre><code class="language-java">.map( "/live/say", request -&gt; Live.say( request, message -&gt; LiveMessage.render( message, request.context() ) ) )</code></pre>
+		<p>The room's in memory and keeps its last 50 messages. It empties when the server restarts. The source is in <a href="https://github.com/ngobjects/ng-website/blob/main/src/main/java/ng/website/Live.java">Live.java</a>.</p>
+	</wo:container>
+	<wo:stylesheet filename="live.css" />
+	<wo:script filename="live.js" />
+</wo:WrapperComponent>

@@ -11,6 +11,8 @@ import ng.appserver.http.NGResponse;
 import ng.appserver.http.NGResponses;
 import ng.appserver.privates.NGParsedURI;
 import ng.plugins.Routes;
+import ng.website.components.LiveMessage;
+import ng.website.components.LivePage;
 import ng.website.components.MarkdownPage;
 import ng.website.components.PetsPage;
 import ng.website.components.SearchResultsPage;
@@ -31,6 +33,10 @@ public class Application extends NGApplication {
 				.map( "/blog/*", this::serveBlogEntry )
 				.map( "/search", request -> pageWithName( SearchResultsPage.class, request.context() ) )
 				.map( "/pets", request -> pageWithName( PetsPage.class, request.context() ) )
+				.map( "/live", request -> pageWithName( LivePage.class, request.context() ) )
+				.map( "/live/stream", request -> Live.stream( request, message -> LiveMessage.render( message, request.context() ) ) )
+				.map( "/live/say", request -> Live.say( request, message -> LiveMessage.render( message, request.context() ) ) )
+				.map( "/live/react", Live::react )
 				.map( "/theme/*", request -> Theme.switchTo( request, NGParsedURI.of( request.uri() ).getString( 1 ) ) )
 				.map( "/robots.txt", () -> withContentType( NGResponses.ok( Seo.robots() ), "text/plain; charset=utf-8" ) )
 				.map( "/sitemap.xml", () -> withContentType( NGResponses.ok( Seo.sitemap() ), "application/xml; charset=utf-8" ) )

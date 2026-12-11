@@ -43,7 +43,8 @@ public class Navigation {
 				new Section( "Guides", nodes( "creating-a-component", "templating", "component-actions", "partial-page-updates", "sessions", "resources", "routing", "creating-a-dynamic-element" ) ),
 				new Section( "Running your app", nodes( "configuration", "development-tools", "deployment" ) ),
 				new Section( "Coming from WebObjects", nodes( "wo-integration" ) ),
-				new Section( "Reference", nodes( "dynamic-elements", "plugins", "glossary" ) ) );
+				new Section( "Reference", nodes( "dynamic-elements", "plugins", "glossary" ) ),
+				new Section( "Live", List.of( new Node( "Baðstofan", "/live", List.of() ) ) ) );
 	}
 
 	/**
