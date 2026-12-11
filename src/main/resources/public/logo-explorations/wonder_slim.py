@@ -759,10 +759,10 @@ CSS += """
 
 # ---------- Round 4: hákarl ----------
 
-# The Greenland shark, which hákarl is made from: heavy and blunt-nosed, small fins set far back, the upper lobe of the tail the longer.
+# The Greenland shark, which hákarl is made from: a round, friendly head with a shark's pointed snout, a swept dorsal fin, a crescent tail.
 # The longest-lived animal with a backbone, perhaps 400 years. Drawn like the herring, as an engraving: a calm eye, no mouth
-SHARK = ("M4.5 33 C4.5 28 9 25 16 24 C26 22.8 38 25 50.5 30.6 L61 19.5 C60 25 58.5 29.5 56 33.4 L59 39.5 L50.5 36.2 "
-         "C40 40.5 28 43.4 17 43 C10 42.8 4.5 39.5 4.5 33 Z")
+SHARK = ("M3 31.6 C4 28.4 8 26 14 25 C25 23.4 38 25 50 30 C54 26 57 21 61 15.5 C60.5 22 58.6 28 55.6 32.6 "
+         "C57.6 35 58.8 38 59.6 41.4 C56 39.4 53 37.4 50 35.6 C40 39.8 28 42 18 41.6 C10 41.2 5 37.6 3.6 34 C3.1 33.2 2.9 32.4 3 31.6 Z")
 SLATE, SLATE_BACK, SLATE_BELLY, SLATE_INK = "#58606a", "#3c434c", "#a29d92", "#1b2127"
 ICE = "#9fd2e3"
 
@@ -773,10 +773,10 @@ def shark(detail=True, faded=False, asleep=False, eye=None, on_dark=False):
     if on_dark:
         back, side, ink = "#55606b", "#717c87", "#c3ccd2"
     clip = f'<clipPath id="shark-body"><path d="{SHARK}" /></clipPath>'
-    fins = (f'<path d="M29.5 24 L34.4 19.6 L37.4 25.2" fill="{back}" stroke="{ink}" stroke-width="1.1" stroke-linejoin="round" />'
-            f'<path d="M43.4 27.8 L46.2 25 L48 29.2" fill="{back}" stroke="{ink}" stroke-width="1" stroke-linejoin="round" />'
-            f'<path d="M17.5 40.5 L22.5 47.5 L25.5 42.2 Z" fill="{side}" stroke="{ink}" stroke-width="1.1" stroke-linejoin="round" />'
-            f'<path d="M38 39.6 L41 43.4 L43 38.4 Z" fill="{side}" stroke="{ink}" stroke-width="1" stroke-linejoin="round" />')
+    fins = (f'<path d="M25.5 24.4 C28 20 31 16.4 35.4 13.6 C34.8 17.6 35.2 21.4 37.2 25.4" fill="{back}" stroke="{ink}" stroke-width="1.1" stroke-linejoin="round" />'
+            f'<path d="M43 27.6 C44.2 26 45.4 24.6 47.2 23.8 C46.8 25.6 47 27.4 47.8 29.2" fill="{back}" stroke="{ink}" stroke-width="1" stroke-linejoin="round" />'
+            f'<path d="M16.5 40 C17.6 44 19.8 47.6 23.6 49.6 C23.8 46 24.4 43 26 40.6 Z" fill="{side}" stroke="{ink}" stroke-width="1.1" stroke-linejoin="round" />'
+            f'<path d="M38.5 39.2 C39.4 41 40.6 42.4 42.4 43.2 C42.2 41.6 42.6 40 43.6 38.4 Z" fill="{side}" stroke="{ink}" stroke-width="1" stroke-linejoin="round" />')
     body = (f'<path d="{SHARK}" fill="{belly}" />'
             f'<g clip-path="url(#shark-body)"><path d="M0 0 H64 V30 C48 32 30 37 14 36 C8 35.6 4 35 0 34.5 Z" fill="{side}" />'
             f'<path d="M0 0 H64 V25 C46 26.5 26 29.5 0 28 Z" fill="{back}" /></g>')
@@ -840,7 +840,7 @@ def curing():
 def reek():
     """An error, the reek: the cube gives off its famous smell, and the shark can't look"""
     eyes = (f'<path d="M8.4 28.2 L11 29.6 L8.4 31 M13 28.2 L10.4 29.6" fill="none" stroke="{SLATE_INK}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />')
-    figure = f'<g transform="translate(14 -6) scale(.78)">{shark(detail=False, eye=eyes)}</g>'
+    figure = f'<g transform="translate(16 0) scale(.78)">{shark(detail=False, eye=eyes)}</g>'
     fumes = "".join(f'<path d="M{x} 46 c-2.4 -2.6 2.4 -4.6 0 -7.4 c-2.4 -2.6 2.4 -4.6 0 -7.2" fill="none" stroke="#9aa04a" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".85" />' for x in (9, 15, 21))
     return svg(figure + cube(8, 50) + fumes + sparks(50, 46), "0 0 64 64")
 
@@ -868,7 +868,7 @@ ROUND_4 = f"""<h1>wonder-slim, hákarl</h1>
 <p class="intro">Hákarl, fermented shark, was a joke name for ng once, and it fits wonder-slim better. Fresh Greenland shark is poisonous: it takes months of curing and drying to make it edible, the way wonder-slim cuts Project Wonder down to what's good. It's an acquired taste, and the people who have acquired it swear by it. And the shark itself is the longest-lived animal with a backbone, perhaps 400 years: slow, deliberate, still here. Drawn like the <a href="pantry.html">herring</a>, as an engraving with a calm eye and no mouth. A whole shark, never a lone fin, which is Wireshark's. A concept only.</p>
 
 <h2>The shark</h2>
-<p class="note">A heavy, blunt-nosed body, small fins set far back, the tail's upper lobe the longer. Slate on the back, pale below, hatched and mottled. At 16 pixels it's a dark torpedo with a tail.</p>
+<p class="note">A round head that comes to a shark's snout, a swept dorsal fin, long pectorals and a crescent tail. Slate on the back, pale below, hatched and mottled. At 16 pixels it's a dark torpedo with a tail.</p>
 <div class="mark"><div>{shark_mark()}</div><div class="side">{SHARK_DARK}{SHARK_LIGHT}
 <div><p class="label">Shrinking</p><div class="sizes">{"".join(sized(shark_mark(px > 16), px) for px in (64, 32, 16))}</div></div></div></div>
 
