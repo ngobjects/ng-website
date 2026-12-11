@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideas</title>
+<meta name="description" content="Brand and logo concepts for the framework and wonder-slim. Ideas, not decisions.">
+<style>
+:root {
+	--paper: #f6f5f2;
+	--card: #ffffff;
+	--ink: #1d1d1f;
+	--muted: #5f5f66;
+	--line: #e3e1dc;
+	--link: #2a56c6;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--paper: #141416;
+		--card: #1c1c1f;
+		--ink: #ececef;
+		--muted: #a2a2aa;
+		--line: #2e2e33;
+		--link: #8fb0ff;
+	}
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	padding: 2.5rem 1rem 4rem;
+	background: var(--paper);
+	color: var(--ink);
+	font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main { max-width: 980px; margin: 0 auto; }
+
+h1 { font-size: 1.9rem; letter-spacing: -.02em; margin: 0 0 .3rem; }
+.intro { color: var(--muted); max-width: 64ch; margin: 0 0 2rem; }
+.intro a, .brand a { color: var(--link); }
+
+.brands { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+
+.brand { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.palette { display: flex; height: 10px; }
+.palette span { flex: 1; }
+.brand-body { padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+.brand h2 { font-size: 1.3rem; letter-spacing: -.01em; margin: 0; }
+.brand h2 small { font-size: .8rem; font-weight: 400; color: var(--muted); margin-left: .35rem; }
+.brand > .brand-body > p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+.brand ul { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .45rem; }
+.brand li a { font-weight: 600; text-decoration: none; }
+.brand li a:hover { text-decoration: underline; }
+.brand li span { display: block; color: var(--muted); font-size: .85rem; line-height: 1.4; }
+
+.brand-body > .status { margin-top: auto; padding-top: .5rem; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Ideas</h1>
+<p class="intro">Brand concepts for the framework, and one for wonder-slim. Ideas, not decisions: none of it is in the framework. The site itself can be tried in the <a href="/theme/glytta?return=/">glytta</a> and <a href="/theme/engifer?return=/">engifer</a> looks.</p>
+
+<div class="brands">
+
+	<section class="brand">
+		<div class="palette" aria-hidden="true"><span style="background: #121a17"></span><span style="background: #074b3c"></span><span style="background: #e5bd66"></span><span style="background: #f5f8f6"></span></div>
+		<div class="brand-body">
+			<h2>engifer <small>ginger</small></h2>
+			<p>A hand of ginger, with ng in its name. The site's first look.</p>
+			<ul>
+				<li><a href="logo-explorations/index.html">Logo explorations</a><span>Directions for the mark and wordmark, at 64, 32 and 16 pixels.</span></li>
+				<li><a href="logo-explorations/roots.html">Roots</a><span>Articulation from a real hand of ginger, one step at a time.</span></li>
+				<li><a href="logo-explorations/typefaces.html">Typefaces</a><span>Wordmark typefaces side by side.</span></li>
+				<li><a href="logo-explorations/errors.html">Errors</a><span>Ginger in trouble, and inline error messages built on it.</span></li>
+			</ul>
+			<p class="status">October 2026. A site look.</p>
+		</div>
+	</section>
+
+	<section class="brand">
+		<div class="palette" aria-hidden="true"><span style="background: #0b1a2e"></span><span style="background: #14385a"></span><span style="background: #9fdbe9"></span><span style="background: #f08bb4"></span></div>
+		<div class="brand-body">
+			<h2>glytta <small>jellyfish</small></h2>
+			<p>A glowing jellyfish, from marglytta. The site's current look.</p>
+			<ul>
+				<li><a href="glytta/index.html">glytta</a><span>A full-page hero with a pulsing jellyfish.</span></li>
+				<li><a href="glytta/usages.html">Usages</a><span>Marks, lockups, five states, inline errors, chips and the expired page.</span></li>
+			</ul>
+			<p class="status">October 2026. A site look, and the default.</p>
+		</div>
+	</section>
+
+	<section class="brand">
+		<div class="palette" aria-hidden="true"><span style="background: #121018"></span><span style="background: #433a62"></span><span style="background: #2f45c8"></span><span style="background: #f4eee1"></span></div>
+		<div class="brand-body">
+			<h2>kynngi <small>magic, arcane power</small></h2>
+			<p>Icelandic magic, with ng in its name. A stave, and two characters.</p>
+			<ul>
+				<li><a href="kynngi/index.html">The stave</a><span>An invented bind-rune of the name's letters, inscribing itself.</span></li>
+				<li><a href="kynngi/usages.html">Stave usages</a><span>Marks, lockups, five states, inline errors, chips and the expired page.</span></li>
+				<li><a href="kynngi/tilberi.html">The tilberi</a><span>A witch's familiar: wool wound on a rib, sent out to fetch. Five moods.</span></li>
+				<li><a href="kynngi/galdramadur.html">Gottskálk</a><span>A small sorcerer in a wanderer's hat or a Norse hood. Five moods, and the tilberi as his familiar.</span></li>
+				<li><a href="kynngi/galdramadur-pointed.html">Gottskálk, pointed</a><span>The same sorcerer in a pointed hood.</span></li>
+				<li><a href="kynngi/galdramadur-biskup.html">Gottskálk the Cruel</a><span>The historic bishop of Hólar, who wrote Rauðskinna: mitre, chasuble, crozier and a scowl.</span></li>
+			</ul>
+			<p class="status">December 2026. A concept.</p>
+		</div>
+	</section>
+
+	<section class="brand">
+		<div class="palette" aria-hidden="true"><span style="background: #5f8540"></span><span style="background: #9bb86a"></span><span style="background: #cfd68f"></span><span style="background: #e6dfae"></span></div>
+		<div class="brand-body">
+			<h2>wonder-slim <small>for Project Wonder</small></h2>
+			<p>A mark for wonder-slim, which has none.</p>
+			<ul>
+				<li><a href="logo-explorations/wonder-slim.html">First ideas</a><span>Starting points from its README.</span></li>
+				<li><a href="logo-explorations/lemongrass.html">Lemongrass</a><span>Ginger's partner in the pot, with states and error pages.</span></li>
+			</ul>
+			<p class="status">October 2026. A concept.</p>
+		</div>
+	</section>
+
+</div>
+</main>
+</body>
+</html>

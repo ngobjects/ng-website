@@ -1,5 +1,6 @@
 """
-Writes galdramadur.html, the sorcerer's page for kynngi, from the moods in sorcerer.py. Run: python3 -B galdramadur.py
+Writes galdramadur.html, the sorcerer's page for kynngi, from the moods in sorcerer.py, galdramadur-pointed.html,
+the same Gottskálk in a pointed hood, and galdramadur-biskup.html, Gottskálk the Cruel as the bishop. Run: python3 -B galdramadur.py
 The styles are the tilberi page's.
 """
 
@@ -69,7 +70,7 @@ SYMBOLS
 		<div class="hero-text">
 			<h1 class="wordmark">kyn<span class="ng">ng</span>i</h1>
 			<p class="tagline">A component-based Java web framework.</p>
-			<nav class="sheets"><a href="tilberi.html">The tilberi</a> <a href="index.html">The stave</a> <a href="usages.html">Stave usages</a></nav>
+			<nav class="sheets"><a href="galdramadur-pointed.html">In a pointed hood</a> <a href="galdramadur-biskup.html">As the bishop</a> <a href="tilberi.html">The tilberi</a> <a href="index.html">The stave</a> <a href="usages.html">Stave usages</a></nav>
 		</div>
 	</div>
 </header>
@@ -124,19 +125,41 @@ HOOD_TILES
 '''
 
 
-def symbols():
-	"""Gottskálk in his hat as s-{mood}, in the hood as h-{mood}, and the tilberi as t-{mood}"""
-	sorcerer.HEAD = "hat"
-	hat = sorcerer.symbols( "s" )
+def symbols( head ):
+	"""Gottskálk in the given head as s-{mood}, in the hood as h-{mood}, and the tilberi as t-{mood}"""
+	sorcerer.HEAD = head
+	main = sorcerer.symbols( "s" )
 	sorcerer.HEAD = "hood"
 	hood = sorcerer.symbols( "h" )
-	return "\n".join( [ hat, hood, marks.symbols() ] )
+	return "\n".join( [ main, hood, marks.symbols() ] )
 
 
-def page():
-	return ( PAGE
+# The other pages: their title, their own link in the nav (which becomes a link back to the main page), and what changes in the text
+VARIANTS = {
+	"point": ( "pointed", '<a href="galdramadur-pointed.html">In a pointed hood</a>', [
+		( "a small figure in a broad-brimmed hat,", "a small figure in a pointed hood," ),
+		( "He wears a wanderer's broad-brimmed hat, as Óðinn does walking among people.", "He wears a pointed hood that droops at the tip, pulled down over his eyes." ),
+		( "The mark: hat low,", "The mark: hood low," ),
+		( "he's a hat, a beard and an orb", "he's a hood, a beard and an orb" ),
+	] ),
+	"mitre": ( "the bishop", '<a href="galdramadur-biskup.html">As the bishop</a>', [
+		( "a small figure in a broad-brimmed hat,", "a small bishop in a mitre and a red chasuble, scowling," ),
+		( "holding a staff with a glowing orb", "holding a crozier curled round a glowing orb" ),
+		( "This Gottskálk is smaller and friendlier: the staves do the work, and he knows which to draw. He wears a wanderer's broad-brimmed hat, as Óðinn does walking among people. His staff is the stave's fork holding a lapis orb, and his cloak has a lopapeysa hem.",
+			"This is the bishop himself, Gottskálk Nikulásson of Hólar, <i>grimmi</i>, said to have written the book and taken it to the grave so nobody else could use it. Smaller, but just as stern: mitre on, brows down, a gold crozier curled round the lapis orb, and the hem embroidered in gold on his chasuble." ),
+		( "The mark: hat low, eyes glowing, staff in hand.", "The mark: mitre on, brows down, crozier in hand." ),
+		( "Staff raised,", "Crozier raised," ),
+		( "Nose in Rauðskinna,", "Nose in Rauðskinna, his own book," ),
+		( "knocked askew, beard singed,", "mitre knocked off, beard singed," ),
+		( "he's a hat, a beard and an orb", "he's a mitre, a beard and a crozier" ),
+	] ),
+}
+
+
+def page( head="hat" ):
+	html = ( PAGE
 		.replace( "STYLE", STYLE )
-		.replace( "SYMBOLS", symbols() )
+		.replace( "SYMBOLS", symbols( head ) )
 		.replace( "HOOD_TILES", "\n".join( f'	<div class="tile"><div class="big">{use( mood, 128, f"Gottskálk in a hood: {name.lower()}", prefix="h" )}</div><h3>{name}</h3></div>' for mood, name, *_ in STATES ) )
 		.replace( "DARK_TILES", "\n".join( f'	<div class="tile"><div class="big">{use( mood, 88 )}</div><h3>{name}</h3></div>' for mood, name, *_ in STATES ) )
 		.replace( "TILES", "\n".join( tile( *state ) for state in STATES ) )
@@ -145,7 +168,21 @@ def page():
 		.replace( "USE_16", use( "content", 16 ) )
 		.replace( "LOCKUP_MARK", use( "content", 72 ) ) )
 
+	if head in VARIANTS:
+		title, link, replacements = VARIANTS[ head ]
+		html = ( html
+			.replace( "<title>kynngi's Gottskálk</title>", f"<title>kynngi's Gottskálk, {title}</title>" )
+			.replace( link, '<a href="galdramadur.html">In a hat</a>' ) )
+		for old, new in replacements:
+			assert old in html, old
+			html = html.replace( old, new )
+		start, end = html.index( "<h2>Hat or hood</h2>" ), html.index( "<h2>Small</h2>" )
+		html = html[ :start ] + '<p class="note" style="margin-top: 1rem">The <a href="galdramadur.html">main page</a> has him in a wanderer\'s hat and in a rounded Norse hood.</p>\n\n' + html[ end: ]
+
+	return html
+
 
 if __name__ == "__main__":
-	with open( "galdramadur.html", "w" ) as f:
-		f.write( page() )
+	for head, filename in ( ( "hat", "galdramadur.html" ), ( "point", "galdramadur-pointed.html" ), ( "mitre", "galdramadur-biskup.html" ) ):
+		with open( filename, "w" ) as f:
+			f.write( page( head ) )
