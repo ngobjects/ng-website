@@ -1,0 +1,125 @@
+/*
+ * The kynngi look, layered over main.css: palette "Gottskálk", after the bishop in kynngi/galdramadur-biskup.html.
+ * Vellum pages and night ink; the start page hero is his chasuble, a deep wine panel with a faint gold lattice like
+ * embroidery. Gold marks the primary action, lapis (the glow in his eyes) marks links and the current place.
+ * Loaded only when a visitor picks kynngi (see Theme).
+ */
+
+:root {
+	--paper: #f6f1e6;
+	--surface: #fffdf8;
+	--ink: #1c1924;
+	--muted: #5e5668;
+	--rule: #e4dccb;
+	--code-bg: #efe8d9;
+
+	--band: #2a0f17;
+	--band-ink: #f4eee1;
+	--band-muted: #d6c3b4;
+	--band-rule: rgba(244, 238, 225, 0.16);
+	--band-surface: #1a0910;
+
+	--torch: #d9a441;
+	--highlight: #d9a441;
+	--accent: #2f45c8;
+	--link: #2f45c8;
+	--link-decoration: #a9b4f0;
+	--callout: #f6ecd6;
+	--callout-border: #d9a441;
+
+	--tok-tag: #8e1f2b;
+	--tok-attr: #2f45c8;
+	--tok-string: #7a5a12;
+	--tok-keyword: #5b3a8a;
+	--tok-comment: #8a8178;
+	--tok-punct: #6a6272;
+
+	--font-text: "Spline Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+	--font-display: "Newsreader", Georgia, serif;
+	--font-code: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+	--card-shadow: 0 1px 2px rgba(28, 25, 36, 0.06), 0 4px 16px rgba(28, 25, 36, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--paper: #121018;
+		--surface: #1a1622;
+		--ink: #f0eadc;
+		--muted: #b3aabb;
+		--rule: #2a2433;
+		--code-bg: #1d1826;
+
+		--band-surface: #14070c;
+
+		--accent: #8c9cff;
+		--link: #8c9cff;
+		--link-decoration: rgba(140, 156, 255, 0.5);
+		--callout: #2a2114;
+
+		--tok-tag: #f08a7e;
+		--tok-attr: #aab6ff;
+		--tok-string: #e8c77c;
+		--tok-keyword: #c9a8ff;
+		--tok-comment: #857d8e;
+		--tok-punct: #b3aabb;
+	}
+}
+
+/* The wordmark is set in Newsreader like the concept pages, its ng in lapis */
+.brand-word,
+.hero-brand .wordmark,
+.powered-text .v {
+	font-weight: 560;
+	letter-spacing: -0.035em;
+}
+
+.brand-word .ng,
+.powered-text .ng {
+	color: var(--accent);
+}
+
+.hero-brand .wordmark .ng {
+	color: #8c9cff;
+}
+
+.hero-brand img {
+	width: 7.5rem;
+}
+
+.band {
+	/* The chasuble: deep wine, a faint gold lattice, candlelight from above and the orb's lapis glow below */
+	background-image:
+		radial-gradient(ellipse 55% 120% at 100% 0%, rgba(217, 164, 65, 0.16), transparent 65%),
+		radial-gradient(ellipse 45% 90% at 0% 100%, rgba(140, 156, 255, 0.1), transparent 70%),
+		repeating-linear-gradient(45deg, rgba(217, 164, 65, 0.05) 0 1px, transparent 1px 28px),
+		repeating-linear-gradient(-45deg, rgba(217, 164, 65, 0.05) 0 1px, transparent 1px 28px);
+
+	--tok-tag: #e8b85c;
+	--tok-attr: #aab6ff;
+	--tok-string: #f0d9a8;
+	--tok-keyword: #ff9e8f;
+	--tok-comment: #a08f9a;
+	--tok-punct: #d6c3b4;
+}
+
+.button {
+	color: #1c1924;
+}
+
+.hero-line {
+	background: rgba(217, 164, 65, 0.13);
+}
+
+.hero-output-link,
+.hero-output-back {
+	color: #2f45c8;
+}
+
+.hero-output-link {
+	text-decoration-color: #a9b4f0;
+}
+
+.hero-output-link.pressed {
+	background: rgba(47, 69, 200, 0.14);
+}

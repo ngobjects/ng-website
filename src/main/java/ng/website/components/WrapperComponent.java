@@ -44,7 +44,7 @@ public class WrapperComponent extends NGComponent {
 	}
 
 	/**
-	 * @return The look the visitor picked, engifer or glytta
+	 * @return The look the visitor picked, engifer, glytta or kynngi
 	 */
 	public Theme theme() {
 		return Theme.of( context() );

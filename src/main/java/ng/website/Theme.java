@@ -9,14 +9,15 @@ import ng.appserver.http.NGResponse;
 import ng.appserver.http.NGResponses;
 
 /**
- * The site's look while the framework's name is being decided: engifer (ginger) or glytta (jellyfish).
+ * The site's look while the framework's name is being decided: engifer (ginger), glytta (jellyfish) or kynngi (magic, with Gottskálk the bishop).
  * A visitor picks one at /theme/{name}, which remembers it in a cookie.
  */
 
 public enum Theme {
 
 	glytta( "glytta" ),
-	engifer( "engifer" );
+	engifer( "engifer" ),
+	kynngi( "kynngi" );
 
 	private final String displayName;
 
@@ -41,6 +42,10 @@ public enum Theme {
 
 	public boolean isEngifer() {
 		return this == engifer;
+	}
+
+	public boolean isKynngi() {
+		return this == kynngi;
 	}
 
 	/**
