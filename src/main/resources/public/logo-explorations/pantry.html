@@ -62,6 +62,18 @@ code { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
 .expired a { display: inline-block; background: #16200f; color: #f7f6ee; font-weight: 600; text-decoration: none; padding: .55rem 1.1rem; border-radius: 6px; }
 @media (max-width: 40rem) { .expired { grid-template-columns: 1fr; } }
 
+.darkstate { background: #16200f; border-color: #16200f; } .darkstate h3 { color: #c9cfb8; }
+.chip.err { background: #fdecea; border: 1px solid #efb7ae; } .chip code { font-size: .8rem; }
+.welcome { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: center; background: linear-gradient(180deg, #eaf5f9, #fff); }
+.welcome .big { width: 220px; height: 220px; } .welcome h3 { font: 800 1.9rem/1.15 "DM Sans", sans-serif; margin: 0 0 .5rem; }
+.welcome p { color: #55604a; margin: 0 0 1rem; max-width: 48ch; }
+.welcome a { display: inline-block; background: #2f6f8a; color: #fff; font-weight: 600; text-decoration: none; padding: .6rem 1.2rem; border-radius: 6px; }
+.pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 0 1rem; } .pages .expired { grid-template-columns: 120px 1fr; gap: 1.25rem; } .pages .expired .big { width: 120px; height: 120px; }
+.pages .expired h3 { font-size: 1.2rem; }
+@media (max-width: 40rem) { .welcome { grid-template-columns: 1fr; } .pages { grid-template-columns: 1fr; } }
+.circling { transform-origin: 32px 32px; animation: circling 4s linear infinite reverse; }
+@keyframes circling { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .circling { animation: none; } }
 .family { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
 .family > div { display: flex; justify-content: center; align-items: end; gap: 2.5rem; padding: 1.75rem 1rem; border-radius: 10px; background: #fff; border: 1px solid #e3e1d2; }
 .family .dark { background: #16200f; border-color: #16200f; color: #c9cfb8; }

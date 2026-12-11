@@ -301,6 +301,18 @@ code { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
 .expired a { display: inline-block; background: %(ink)s; color: %(paper)s; font-weight: 600; text-decoration: none; padding: .55rem 1.1rem; border-radius: 6px; }
 @media (max-width: 40rem) { .expired { grid-template-columns: 1fr; } }
 
+.darkstate { background: %(ink)s; border-color: %(ink)s; } .darkstate h3 { color: #c9cfb8; }
+.chip.err { background: #fdecea; border: 1px solid #efb7ae; } .chip code { font-size: .8rem; }
+.welcome { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: center; background: linear-gradient(180deg, #eaf5f9, #fff); }
+.welcome .big { width: 220px; height: 220px; } .welcome h3 { font: 800 1.9rem/1.15 "DM Sans", sans-serif; margin: 0 0 .5rem; }
+.welcome p { color: %(muted)s; margin: 0 0 1rem; max-width: 48ch; }
+.welcome a { display: inline-block; background: #2f6f8a; color: #fff; font-weight: 600; text-decoration: none; padding: .6rem 1.2rem; border-radius: 6px; }
+.pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 0 1rem; } .pages .expired { grid-template-columns: 120px 1fr; gap: 1.25rem; } .pages .expired .big { width: 120px; height: 120px; }
+.pages .expired h3 { font-size: 1.2rem; }
+@media (max-width: 40rem) { .welcome { grid-template-columns: 1fr; } .pages { grid-template-columns: 1fr; } }
+.circling { transform-origin: 32px 32px; animation: circling 4s linear infinite reverse; }
+@keyframes circling { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .circling { animation: none; } }
 .family { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
 .family > div { display: flex; justify-content: center; align-items: end; gap: 2.5rem; padding: 1.75rem 1rem; border-radius: 10px; background: #fff; border: 1px solid #e3e1d2; }
 .family .dark { background: %(ink)s; border-color: %(ink)s; color: #c9cfb8; }
@@ -767,11 +779,13 @@ SLATE, SLATE_BACK, SLATE_BELLY, SLATE_INK = "#58606a", "#3c434c", "#a29d92", "#1
 ICE = "#9fd2e3"
 
 
-def shark(detail=True, faded=False, asleep=False, eye=None, on_dark=False):
-    """On dark, the outline goes pale, or the slate back disappears into the background"""
+def shark(detail=True, faded=False, asleep=False, eye=None, on_dark=False, mono=False):
+    """On dark, the outline goes pale, or the slate back disappears into the background. Mono is ink on paper, like a print"""
     back, side, belly, ink = (("#8a8d91", "#9da0a4", "#c9c5bc", "#5d6166") if faded else (SLATE_BACK, SLATE, SLATE_BELLY, SLATE_INK))
     if on_dark:
         back, side, ink = "#55606b", "#717c87", "#c3ccd2"
+    if mono:
+        back, side, belly, ink = "#fdfcf8", "#fdfcf8", "#fdfcf8", SLATE_INK
     clip = f'<clipPath id="shark-body"><path d="{SHARK}" /></clipPath>'
     fins = (f'<path d="M25.5 24.4 C28 20 31 16.4 35.4 13.6 C34.8 17.6 35.2 21.4 37.2 25.4" fill="{back}" stroke="{ink}" stroke-width="1.1" stroke-linejoin="round" />'
             f'<path d="M43 27.6 C44.2 26 45.4 24.6 47.2 23.8 C46.8 25.6 47 27.4 47.8 29.2" fill="{back}" stroke="{ink}" stroke-width="1" stroke-linejoin="round" />'
@@ -784,9 +798,9 @@ def shark(detail=True, faded=False, asleep=False, eye=None, on_dark=False):
     if detail:
         hatch = "".join(f'<path d="M{x} 30 L{x + 4} 21" />' for x in range(8, 56, 2))
         spots = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" />' for x, y, r in ((22, 29.5, .7), (27, 31.5, .6), (33, 29, .8), (38, 32, .6), (43, 30.6, .7), (29, 34.6, .5), (47, 32.4, .5)))
-        marks = (f'<g clip-path="url(#shark-body)" fill="none" stroke="{ink}" stroke-width=".45" stroke-opacity=".5">{hatch}</g>'
-                 f'<g fill="#c7c9c6" fill-opacity=".55">{spots}</g>'
-                 f'<path d="M15.6 30.5 V35.5 M17.4 30.3 V35.7 M19.2 30.2 V35.8" stroke="{ink}" stroke-width=".8" stroke-linecap="round" stroke-opacity=".8" />')
+        marks = (f'<g clip-path="url(#shark-body)" fill="none" stroke="{ink}" stroke-width="{.6 if mono else .45}" stroke-opacity="{.9 if mono else .5}">{hatch}</g>'
+                 + ("" if mono else f'<g fill="#c7c9c6" fill-opacity=".55">{spots}</g>')
+                 + f'<path d="M15.6 30.5 V35.5 M17.4 30.3 V35.7 M19.2 30.2 V35.8" stroke="{ink}" stroke-width=".8" stroke-linecap="round" stroke-opacity=".8" />')
     if eye is not None:
         face = eye
     elif asleep:
@@ -851,12 +865,153 @@ def deep():
     return svg(f'<g transform="translate(0 6)">{shark(detail=False, faded=True, asleep=True)}</g>' + bubbles, "0 0 64 64")
 
 
+# More moods. The eye is where most of the feeling goes; it sits at (10.6, 29.6)
+
+def eye_x(ink=SLATE_INK):
+    return f'<path d="M9.2 28.2 l2.8 2.8 M12 28.2 l-2.8 2.8" stroke="{ink}" stroke-width="1.1" stroke-linecap="round" />'
+
+
+def eye_looking(dx, dy, r=1.9, pupil=1, ink=SLATE_INK):
+    return (f'<circle cx="10.6" cy="29.6" r="{r}" fill="#eef2f3" stroke="{ink}" stroke-width=".9" />'
+            f'<circle cx="{10.6 + dx}" cy="{29.6 + dy}" r="{pupil}" fill="{ink}" />')
+
+
+def eye_lidded(lid_y, back=SLATE_BACK, ink=SLATE_INK, dx=0, dy=0):
+    """A lid down to lid_y, its edge a straight line: stern when it slants, sleepy when it's flat"""
+    return (f'<clipPath id="shark-eye"><circle cx="10.6" cy="29.6" r="1.9" /></clipPath>'
+            f'<circle cx="10.6" cy="29.6" r="1.9" fill="#d6dde0" /><circle cx="{10.6 + dx}" cy="{29.6 + dy}" r="1" fill="{ink}" />'
+            f'<path d="M8 {lid_y[0]} L13.2 {lid_y[1]} V26 H8 Z" fill="{back}" clip-path="url(#shark-eye)" />'
+            f'<path d="M8.6 {lid_y[0] + .1} L12.8 {lid_y[1] - .05}" stroke="{ink}" stroke-width="1" stroke-linecap="round" />'
+            f'<circle cx="10.6" cy="29.6" r="1.9" fill="none" stroke="{ink}" stroke-width=".9" />')
+
+
+EYE_HAPPY = f'<path d="M8.8 30.4 C9.4 28.6 11.8 28.6 12.4 30.4" fill="none" stroke="{SLATE_INK}" stroke-width="1.2" stroke-linecap="round" />'
+BLUSH = '<ellipse cx="13.4" cy="33.4" rx="1.8" ry="1" fill="#ff9cab" fill-opacity=".75" />'
+
+
+def splash(x, y, colour=ICE):
+    return "".join(f'<circle cx="{x + dx}" cy="{y + dy}" r="{r}" fill="{colour}" />' for dx, dy, r in ((0, 0, 1.4), (-4, -3, 1), (4, -4, 1.2), (-1, -6, .8)))
+
+
+def sparkle_at(x, y, s, colour):
+    return f'<path d="M{x} {y - s} L{x + s * .3} {y - s * .3} L{x + s} {y} L{x + s * .3} {y + s * .3} L{x} {y + s} L{x - s * .3} {y + s * .3} L{x - s} {y} L{x - s * .3} {y - s * .3} Z" fill="{colour}" />'
+
+
+WAVES = '<path d="M2 {y} q4 -2.4 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#6fa9c0" stroke-width="1.4" stroke-linecap="round" />'
+
+
+def welcome():
+    """Welcome, for a new application's front page: leaping out of the water, beaming, everything sparkling"""
+    leap = f'<g transform="translate(2 -4) rotate(-16 32 32)">{shark(detail=False, eye=EYE_HAPPY + BLUSH)}</g>'
+    return svg(WAVES.format(y=56) + leap + splash(50, 52) + splash(12, 54)
+               + sparkle_at(54, 10, 3, AMBER) + sparkle_at(8, 12, 2.2, ICE) + sparkle_at(58, 30, 1.8, ICE) + sparkle_at(20, 4, 1.6, AMBER), "0 0 64 64")
+
+
+def startled():
+    """A surprise, something unexpected: eye wide, jumping, an exclamation mark"""
+    jump = f'<g transform="translate(2 4) rotate(-8 32 32)">{shark(detail=False, eye=eye_looking(-.4, -.4, 2.7, .8))}</g>'
+    mark = f'<path d="M14 6 V15" stroke="{AMBER}" stroke-width="3" stroke-linecap="round" /><circle cx="14" cy="20" r="1.7" fill="{AMBER}" />'
+    lines = f'<path d="M3 22 l4 2 M2 28 l4 .4 M4 34 l3.4 -1.2" stroke="{SLATE}" stroke-width="1.1" stroke-linecap="round" />'
+    return svg(jump + mark + lines, "0 0 64 64")
+
+
+def hooked():
+    """A validation error, caught on something small: a hook in the snout, the eye on it"""
+    hook = ('<path d="M3.4 0 V26.5 C3.4 30.8 -.6 31 -.4 27.6" fill="none" stroke="#7a7f86" stroke-width="1.3" stroke-linecap="round" />'
+            '<path d="M-.4 27.6 l1.6 1" stroke="#7a7f86" stroke-width="1.3" stroke-linecap="round" />')
+    figure = f'<g transform="translate(4 4)">{shark(detail=False, eye=eye_looking(-.7, -.7))}{hook}</g>'
+    drop = f'<path d="M20 22 c0 0 -2 2.8 -2 4 a2 2 0 0 0 4 0 c0 -1.2 -2 -4 -2 -4 Z" fill="{ICE}" stroke="#4a8aa6" stroke-width=".8" />'
+    return svg(figure + drop, "0 0 64 64")
+
+
+def belly_up():
+    """A fatal error, the server's down: floating belly up, eye crossed out"""
+    water = WAVES.format(y=16)
+    floater = f'<g transform="translate(0 56) scale(1 -1)">{shark(detail=False, faded=True, eye=eye_x("#5d6166"))}</g>'
+    return svg(water + floater + sparks(50, 4), "0 0 64 64")
+
+
+def lost():
+    """Not found: the plate's empty, only the toothpick left, and the shark looks down at it"""
+    figure = f'<g transform="translate(12 6) rotate(-14 32 32) scale(.78)">{shark(detail=False, eye=eye_looking(.2, .9))}</g>'
+    plate = ('<ellipse cx="18" cy="54" rx="14" ry="4" fill="#f4f1e8" stroke="#8a8476" stroke-width="1.2" /><ellipse cx="18" cy="53.4" rx="9" ry="2.2" fill="none" stroke="#d8d2c2" stroke-width=".8" />'
+             '<path d="M11 53.6 L24 51.8" stroke="#c49a5a" stroke-width="1.4" stroke-linecap="round" />')
+    question = f'<path d="M50 44 c0 -3.4 5.6 -3.4 5.6 0 c0 2.4 -2.8 2.4 -2.8 5" fill="none" stroke="{AMBER}" stroke-width="2.2" stroke-linecap="round" /><circle cx="52.8" cy="53" r="1.4" fill="{AMBER}" />'
+    return svg(figure + plate + question, "0 0 64 64")
+
+
+def guarding():
+    """Forbidden: not yours. The shark keeps one stern eye on its cube, which is padlocked"""
+    figure = f'<g transform="translate(14 2) scale(.8)">{shark(detail=False, eye=eye_lidded((30.4, 28.2)))}</g>'
+    lock = (f'<rect x="21" y="50" width="7" height="6" rx="1" fill="{AMBER}" stroke="#7a4d08" stroke-width="1" />'
+            '<path d="M22.6 50 v-2 a1.9 1.9 0 0 1 3.8 0 v2" fill="none" stroke="#7a4d08" stroke-width="1.1" />')
+    return svg(figure + cube(10, 47) + lock, "0 0 64 64")
+
+
+def frozen():
+    """Down for maintenance: frozen in a block of Greenland ice till it thaws"""
+    figure = f'<g transform="translate(5 6) scale(.84)">{shark(detail=False, asleep=True)}</g>'
+    ice = ('<rect x="4" y="12" width="56" height="44" rx="5" fill="#d7eef6" fill-opacity=".62" stroke="#6fa9c0" stroke-width="1.4" />'
+           '<path d="M9 17 L16 17 M9 20.5 L12.5 20.5 M52 50 L56 50" stroke="#fff" stroke-width="1.4" stroke-linecap="round" />')
+    flake = ('<g stroke="#6fa9c0" stroke-width="1.1" stroke-linecap="round"><path d="M54 3 V11 M50.5 5 L57.5 9 M57.5 5 L50.5 9" /></g>')
+    return svg(figure + ice + flake, "0 0 64 64")
+
+
+def barnacled():
+    """Deprecated: still works, but it's been around a while. Barnacles on its back, eye half shut"""
+    barnacles = "".join(f'<path d="M{x - 1.6} {y} L{x - .9} {y - 2.4} L{x + .9} {y - 2.4} L{x + 1.6} {y} Z" fill="#e4ddcc" stroke="#6b6354" stroke-width=".7" stroke-linejoin="round" />'
+                        f'<ellipse cx="{x}" cy="{y - 2.4}" rx=".9" ry=".4" fill="#6b6354" />' for x, y in ((19, 25.4), (22.4, 24.9), (40.4, 27.4), (44.6, 29.2)))
+    return svg(f'<g transform="translate(0 4)">{shark(detail=False, eye=eye_lidded((29.4, 29.4)))}{barnacles}</g>', "0 0 64 64")
+
+
+def circling():
+    """Working on it, loading: a small shark circling. Spins on the page"""
+    small = f'<g transform="translate(18 -4.2) scale(.44)">{shark(detail=False)}</g>'
+    return svg('<circle cx="32" cy="32" r="21" fill="none" stroke="#9fb7c2" stroke-width="1.4" stroke-dasharray="2 3.4" />'
+               f'<g class="circling">{small}</g>', "0 0 64 64")
+
+
 SHARK_STATES = [
-    ("The shark", "The mark: heavy, slow, calm. It has seen a few centuries.", shark_mark(), ""),
+    ("Welcome", "A new application's front page: leaping out of the water, beaming.", welcome(), ""),
     ("Skál", "Success: a cube of hákarl on a toothpick and a shot of brennivín.", skal(), ""),
+    ("Circling", "Working on it: a loading indicator that goes round.", circling(), ""),
     ("Still curing", "A warning: hanging in the hjallur, not ready yet. Works, but give it time.", curing(), "warn"),
+    ("Barnacled", "Deprecated: still works, but it's been around a while.", barnacled(), "warn"),
+    ("Startled", "A surprise: something unexpected happened, and nothing's broken yet.", startled(), "warn"),
+    ("Hooked", "A validation error: caught on something small. Fix the field and swim on.", hooked(), "err"),
     ("The reek", "An error: the smell hits, and the shark can't look.", reek(), "err"),
+    ("Belly up", "A fatal error: the application's down.", belly_up(), "err"),
+    ("Lost", "Not found: the plate's empty, nothing but the toothpick.", lost(), "dry"),
+    ("Guarding", "Forbidden: not yours. One stern eye on a padlocked cube.", guarding(), "dry"),
+    ("Frozen", "Down for maintenance: frozen in the ice till it thaws.", frozen(), "dry"),
     ("Gone deep", "Expired: back down in the cold dark, asleep. The page is gone.", deep(), "dry"),
+]
+
+
+def shark_mono():
+    """One colour, like a printed engraving: ink lines on paper"""
+    return svg(shark(mono=True), "0 0 64 64")
+
+
+def shark_badge():
+    """In a round badge, for stickers and avatars"""
+    return svg('<circle cx="32" cy="32" r="30.5" fill="#16303d" stroke="#2f6f8a" stroke-width="1.6" />'
+               '<path d="M6 41 q5 -2.4 10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="#2f6f8a" stroke-width="1.2" stroke-linecap="round" />'
+               f'<g transform="translate(6 5) scale(.82)">{shark(on_dark=True)}</g>', "0 0 64 64")
+
+
+def shark_head():
+    """The head and the dorsal fin in a circle: where a whole shark won't fit"""
+    return svg('<clipPath id="head-crop"><circle cx="23" cy="31" r="22" /></clipPath><circle cx="23" cy="31" r="22" fill="#e3eef2" />'
+               f'<g clip-path="url(#head-crop)">{shark(detail=False)}</g><circle cx="23" cy="31" r="22" fill="none" stroke="#2f6f8a" stroke-width="1.3" />', "0 8 46 46")
+
+
+VARIANTS = [
+    ("Colour", shark_mark(), ""),
+    ("One colour", shark_mono(), ""),
+    ("On dark", shark_mark(on_dark=True), "dark"),
+    ("Badge", shark_badge(), ""),
+    ("Head", shark_head(), ""),
 ]
 
 SHARK_LIGHT = f'<div class="lockup"><div class="m">{shark_mark()}</div>{wordmark("#2f6f8a")}</div>'
@@ -872,8 +1027,12 @@ ROUND_4 = f"""<h1>wonder-slim, hákarl</h1>
 <div class="mark"><div>{shark_mark()}</div><div class="side">{SHARK_DARK}{SHARK_LIGHT}
 <div><p class="label">Shrinking</p><div class="sizes">{"".join(sized(shark_mark(px > 16), px) for px in (64, 32, 16))}</div></div></div></div>
 
+<h2>Variants</h2>
+<p class="note">For print, stickers and places where a whole shark won't fit.</p>
+<div class="states">{"".join(f'<div class="state{" darkstate" if cls else ""}"><div class="big">{m}</div><h3>{n}</h3></div>' for n, m, cls in VARIANTS)}</div>
+
 <h2>Moods</h2>
-<p class="note">The mark is serious; the moods can be cartoony, and come from the dish more than the animal.</p>
+<p class="note">The mark is serious; the moods can be cartoony. Thirteen, from the welcome page to the expired one: white for good news, amber for warnings, red for errors, grey for the page that isn't there.</p>
 <div class="states">{"".join(f'<div class="state {cls}"><div class="big">{s}</div><h3>{n}</h3><p>{a}</p></div>' for n, a, s, cls in SHARK_STATES)}</div>
 
 <h2>In use</h2>
@@ -885,8 +1044,20 @@ and last seen on Tuesday.</div></div>
 <span class="chip warn"><span class="m">{curing()}</span><span><b>Slow page:</b> Main took 2.4 s to render</span></span>
 <span class="chip ok"><span class="m">{skal()}</span><span><b>All clean:</b> no problems on this page</span></span>
 <span class="bar"><span class="m">{shark_mark(False, on_dark=True)}</span><span>3 problems on this page, <a href="#">show them</a></span></span></div></div>
-<div class="demo"><div class="expired"><div class="big">{deep()}</div><div>
-<h3>This page has gone deep</h3><p>You were away for a while, and the page you were on has expired.</p><a href="#">Start again</a></div></div></div>
+<div class="demo welcome"><div class="big">{welcome()}</div><div>
+<h3>Velkomin! Your application is up</h3><p>This is the default front page of a new wonder-slim application. Replace Main.wo with your own, and start building.</p><a href="#">Read the guide</a></div></div>
+<div class="demo"><div class="chips">
+<span class="chip"><span class="m">{circling()}</span><span>Loading members…</span></span>
+<span class="chip warn"><span class="m">{barnacled()}</span><span><b>Deprecated:</b> WOHyperlink's <code>pageName</code> binding with a literal</span></span>
+<span class="chip warn"><span class="m">{startled()}</span><span><b>Unexpected:</b> the form was submitted twice</span></span>
+<span class="chip err"><span class="m">{hooked()}</span><span><b>Email:</b> that doesn't look like an address</span></span></div></div>
+<div class="pages">
+<div class="demo expired"><div class="big">{lost()}</div><div><h3>Nothing here</h3><p>There's no page at this address. It may have moved, or never existed.</p><a href="#">Front page</a></div></div>
+<div class="demo expired"><div class="big">{guarding()}</div><div><h3>Not yours</h3><p>You don't have access to this page. Sign in as someone who does.</p><a href="#">Sign in</a></div></div>
+<div class="demo expired"><div class="big">{frozen()}</div><div><h3>Frozen for maintenance</h3><p>We're working on the application. It'll thaw in a few minutes.</p><a href="#">Try again</a></div></div>
+<div class="demo expired"><div class="big">{belly_up()}</div><div><h3>Something went badly wrong</h3><p>The application hit an error it couldn't recover from. It's been logged.</p><a href="#">Front page</a></div></div>
+<div class="demo expired"><div class="big">{deep()}</div><div><h3>This page has gone deep</h3><p>You were away for a while, and the page you were on has expired.</p><a href="#">Start again</a></div></div>
+</div>
 
 <h2>With the herring</h2>
 <p class="note">Both from the North Atlantic, both cured to keep. Side by side at every size.</p>
