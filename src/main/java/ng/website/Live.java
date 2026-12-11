@@ -3,6 +3,7 @@ package ng.website;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InterruptedIOException;
+import java.io.UncheckedIOException;
 import java.lang.management.ManagementFactory;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -23,6 +24,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Function;
 
+import ng.appserver.http.NGMultipartRequest;
 import ng.appserver.http.NGRequest;
 import ng.appserver.http.NGResponse;
 import ng.appserver.http.NGResponses;
@@ -49,7 +51,18 @@ public class Live {
 	private static final int MAX_NAME_LENGTH = 24;
 	private static final int MAX_TEXT_LENGTH = 280;
 
+	/**
+	 * The largest upload we'll read. The browser shrinks images before sending them, so this is for the ones it couldn't.
+	 */
+	private static final int MAX_UPLOAD_LENGTH = 12 * 1024 * 1024;
+
+	/**
+	 * The longest a form field's value may be, read from a multipart body
+	 */
+	private static final int MAX_FIELD_LENGTH = 4 * 1024;
+
 	private static final Duration MESSAGE_INTERVAL = Duration.ofSeconds( 2 );
+	private static final Duration IMAGE_INTERVAL = Duration.ofSeconds( 10 );
 	private static final Duration REACTION_INTERVAL = Duration.ofMillis( 200 );
 
 	/**
@@ -65,9 +78,9 @@ public class Live {
 	public record Reaction( String key, String emoji, String label ) {}
 
 	/**
-	 * A message said in the room
+	 * A message said in the room, with an image or without (null)
 	 */
-	public record Message( long id, String name, String text, Instant time ) {
+	public record Message( long id, String name, String text, LiveImage image, Instant time ) {
 
 		private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern( "HH:mm" ).withZone( ZoneId.of( "Atlantic/Reykjavik" ) );
 
@@ -89,6 +102,22 @@ public class Live {
 		public String elementID() {
 			return "m" + id;
 		}
+
+		public boolean hasImage() {
+			return image != null;
+		}
+
+		public boolean hasText() {
+			return !text.isEmpty();
+		}
+
+		public String imageURL() {
+			return "/live/image/" + id;
+		}
+
+		public String imageAlt() {
+			return "An image from " + name;
+		}
 	}
 
 	private static final Instant STARTED = Instant.now();
@@ -100,6 +129,7 @@ public class Live {
 	private static final AtomicLong _streamsServed = new AtomicLong();
 	private static final Map<String, Instant> _lastSaid = new ConcurrentHashMap<>();
 	private static final Map<String, Instant> _lastReacted = new ConcurrentHashMap<>();
+	private static final Map<String, Instant> _lastImage = new ConcurrentHashMap<>();
 
 	static {
 		final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor( Thread.ofVirtual().name( "live-timer" ).factory() );
@@ -120,6 +150,7 @@ public class Live {
 			final Instant hourAgo = Instant.now().minus( Duration.ofHours( 1 ) );
 			_lastSaid.values().removeIf( hourAgo::isAfter );
 			_lastReacted.values().removeIf( hourAgo::isAfter );
+			_lastImage.values().removeIf( hourAgo::isAfter );
 		}, 15, 15, TimeUnit.SECONDS );
 	}
 
@@ -162,25 +193,45 @@ public class Live {
 	}
 
 	/**
-	 * Says the request's message in the room, rendered by the given function
+	 * Says the request's message in the room, rendered by the given function. The message is a form: a name, a text and an image, any of which may be left out, as long as there's a text or an image.
 	 */
 	public static NGResponse say( final NGRequest request, final Function<Message, String> renderer ) {
 		if( !"POST".equals( request.method() ) ) {
 			return NGResponses.of( 405, "POST only" );
 		}
 
-		final String name = clean( request.formValueForKey( "name" ), MAX_NAME_LENGTH );
-		final String text = clean( request.formValueForKey( "text" ), MAX_TEXT_LENGTH );
+		final Said said;
 
-		if( text.isEmpty() ) {
+		try {
+			said = request instanceof NGMultipartRequest multipart ? readParts( multipart ) : new Said( request.formValueForKey( "name" ), request.formValueForKey( "text" ), null );
+		}
+		catch( final TooLargeException e ) {
+			return NGResponses.of( 413, "That's too large" );
+		}
+
+		final String name = clean( said.name(), MAX_NAME_LENGTH );
+		final String text = clean( said.text(), MAX_TEXT_LENGTH );
+
+		if( text.isEmpty() && said.image() == null ) {
 			return NGResponses.of( 400, "Say something" );
 		}
 
-		if( tooSoon( _lastSaid, request, MESSAGE_INTERVAL ) ) {
+		if( tooSoon( _lastSaid, request, MESSAGE_INTERVAL ) || (said.image() != null && tooSoon( _lastImage, request, IMAGE_INTERVAL )) ) {
 			return NGResponses.of( 429, "Not so fast" );
 		}
 
-		final Message message = new Message( _lastMessageID.incrementAndGet(), name.isEmpty() ? "Gestur" : name, text, Instant.now() );
+		LiveImage image = null;
+
+		if( said.image() != null ) {
+			try {
+				image = LiveImage.of( said.image() );
+			}
+			catch( final LiveImage.NotAnImageException e ) {
+				return NGResponses.of( 415, e.getMessage() );
+			}
+		}
+
+		final Message message = new Message( _lastMessageID.incrementAndGet(), name.isEmpty() ? "Gestur" : name, text, image, Instant.now() );
 
 		synchronized( _messages ) {
 			_messages.addLast( message );
@@ -192,6 +243,83 @@ public class Live {
 
 		broadcast( "message", String.valueOf( message.id() ), renderer.apply( message ) );
 		return NGResponses.of( 204, "" );
+	}
+
+	/**
+	 * @return The image of the message with the id at the end of the request's URL. It's gone once the message is.
+	 */
+	public static NGResponse image( final NGRequest request ) {
+		final long id = parseLong( request.uri().substring( request.uri().lastIndexOf( '/' ) + 1 ) );
+
+		for( final Message message : messages() ) {
+			if( message.id() == id && message.image() != null ) {
+				final NGResponse response = NGResponses.ok( message.image().bytes() );
+				response.setHeader( "Content-Type", message.image().contentType() );
+				response.setHeader( "Cache-Control", "public, max-age=3600, immutable" );
+				response.setHeader( "X-Content-Type-Options", "nosniff" );
+				return response;
+			}
+		}
+
+		return NGResponses.of( 404, "That image is gone" );
+	}
+
+	/**
+	 * What was said, as it came in: name and text as sent, the image as uploaded
+	 */
+	private record Said( String name, String text, byte[] image ) {}
+
+	/**
+	 * Thrown when a request carries more than we'll read
+	 */
+	private static class TooLargeException extends Exception {}
+
+	/**
+	 * @return What was said in the request's parts, read as they arrive, so nothing's read past the limits and nothing's kept in temporary files
+	 */
+	private static Said readParts( final NGMultipartRequest request ) throws TooLargeException {
+		final Long contentLength = request.contentLength();
+
+		if( contentLength != null && contentLength > MAX_UPLOAD_LENGTH + MAX_FIELD_LENGTH * 2 ) {
+			throw new TooLargeException();
+		}
+
+		String name = null;
+		String text = null;
+		byte[] image = null;
+
+		for( final NGMultipartRequest.Part part : request.incomingParts() ) {
+			switch( part.name() == null ? "" : part.name() ) {
+				case "name" -> name = new String( readAtMost( part, MAX_FIELD_LENGTH ), StandardCharsets.UTF_8 );
+				case "text" -> text = new String( readAtMost( part, MAX_FIELD_LENGTH ), StandardCharsets.UTF_8 );
+				case "image" -> {
+					final byte[] bytes = readAtMost( part, MAX_UPLOAD_LENGTH );
+					image = bytes.length > 0 ? bytes : null;
+				}
+				default -> {}
+			}
+		}
+
+		return new Said( name, text, image );
+	}
+
+	/**
+	 * @return The part's content
+	 * @throws TooLargeException if there's more of it than the given number of bytes
+	 */
+	private static byte[] readAtMost( final NGMultipartRequest.Part part, final int max ) throws TooLargeException {
+		try( final InputStream stream = part.stream() ) {
+			final byte[] bytes = stream.readNBytes( max + 1 );
+
+			if( bytes.length > max ) {
+				throw new TooLargeException();
+			}
+
+			return bytes;
+		}
+		catch( final IOException e ) {
+			throw new UncheckedIOException( e );
+		}
 	}
 
 	/**

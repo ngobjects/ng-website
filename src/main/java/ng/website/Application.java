@@ -37,6 +37,7 @@ public class Application extends NGApplication {
 				.map( "/live/stream", request -> Live.stream( request, message -> LiveMessage.render( message, request.context() ) ) )
 				.map( "/live/say", request -> Live.say( request, message -> LiveMessage.render( message, request.context() ) ) )
 				.map( "/live/react", Live::react )
+				.map( "/live/image/*", Live::image )
 				.map( "/theme/*", request -> Theme.switchTo( request, NGParsedURI.of( request.uri() ).getString( 1 ) ) )
 				.map( "/robots.txt", () -> withContentType( NGResponses.ok( Seo.robots() ), "text/plain; charset=utf-8" ) )
 				.map( "/sitemap.xml", () -> withContentType( NGResponses.ok( Seo.sitemap() ), "application/xml; charset=utf-8" ) )

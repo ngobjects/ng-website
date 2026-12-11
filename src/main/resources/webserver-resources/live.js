@@ -68,7 +68,6 @@
 				return;
 			}
 
-			var stuck = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
 			log.insertAdjacentHTML( "beforeend", event.data );
 			room.dataset.after = event.lastEventId;
 
@@ -76,9 +75,7 @@
 			added.classList.add( "is-new" );
 			setTimeout( function() { added.classList.remove( "is-new" ); }, 1600 );
 
-			if( stuck ) {
-				log.scrollTop = log.scrollHeight;
-			}
+			follow();
 		},
 
 		presence: function( event ) {
@@ -162,29 +159,190 @@
 			headers: { "Content-Type": "application/x-www-form-urlencoded" },
 			body: new URLSearchParams( body )
 		} ).then( function( response ) {
-			note.textContent = response.status === 429 ? "Not so fast. Give it a second." : response.ok ? "" : "That didn't go through (" + response.status + ").";
+			note.textContent = complaint( response.status );
 			return response;
 		} ).catch( function() {
 			note.textContent = "That didn't go through. Is the server up?";
 		} );
 	}
 
+	function complaint( status ) {
+		return status === 429 ? "Not so fast. Give it a few seconds." :
+			status === 413 ? "That image is too large." :
+			status === 415 ? "That's not an image the server can read. Try a JPEG, PNG or GIF." :
+			status >= 200 && status < 300 ? "" : "That didn't go through (" + status + ").";
+	}
+
+	/*
+	 * Images: pasted, dropped or picked. The browser shrinks them before they're sent (it reads more formats than the server, and turns phone photos the right way up), then they go with the message as a multipart form.
+	 */
+	var MAX_SIDE = 1600;
+	var attached = null;
+	var attachedBox = room.querySelector( "[data-live=attached]" );
+	var picker = form.elements.image;
+
+	function attach( file ) {
+		if( !file || !/^image\//.test( file.type ) ) {
+			note.textContent = "That's not an image.";
+			return;
+		}
+
+		note.textContent = "Getting the image ready…";
+
+		shrink( file ).then( function( blob ) {
+			attached = blob;
+			attachedBox.querySelector( "img" ).src = URL.createObjectURL( blob );
+			live( "attached-info" ).forEach( function( e ) { e.textContent = kilobytes( blob.size ) + ( blob.size < file.size ? ", shrunk from " + kilobytes( file.size ) : "" ); } );
+			attachedBox.hidden = false;
+			note.textContent = "";
+			form.elements.text.focus();
+		} );
+	}
+
+	function detach() {
+		if( attached ) {
+			URL.revokeObjectURL( attachedBox.querySelector( "img" ).src );
+		}
+
+		attached = null;
+		attachedBox.hidden = true;
+	}
+
+	/**
+	 * @return A promise of the image at most MAX_SIDE across, as a JPEG (or a PNG, if it was one). The file as it is if the browser can't read it; the server then says what it thinks.
+	 */
+	function shrink( file ) {
+		if( !window.createImageBitmap ) {
+			return Promise.resolve( file );
+		}
+
+		return createImageBitmap( file, { imageOrientation: "from-image" } ).then( function( bitmap ) {
+			var scale = Math.min( 1, MAX_SIDE / Math.max( bitmap.width, bitmap.height ) );
+
+			// Already small enough, in a format the server reads: sent as it is (the server draws it anew anyway)
+			if( scale === 1 && file.size < 2 * 1024 * 1024 && /^image\/(jpeg|png)$/.test( file.type ) ) {
+				bitmap.close();
+				return file;
+			}
+
+			var canvas = document.createElement( "canvas" );
+			canvas.width = Math.round( bitmap.width * scale );
+			canvas.height = Math.round( bitmap.height * scale );
+			canvas.getContext( "2d" ).drawImage( bitmap, 0, 0, canvas.width, canvas.height );
+			bitmap.close();
+
+			return new Promise( function( resolve ) {
+				canvas.toBlob( function( blob ) { resolve( blob || file ); }, file.type === "image/png" ? "image/png" : "image/jpeg", 0.88 );
+			} );
+		} ).catch( function() {
+			return file;
+		} );
+	}
+
+	picker.addEventListener( "change", function() {
+		attach( picker.files[ 0 ] );
+		picker.value = "";
+	} );
+
+	attachedBox.querySelector( "[data-live=detach]" ).addEventListener( "click", detach );
+
+	window.addEventListener( "paste", function( event ) {
+		var items = event.clipboardData ? Array.prototype.slice.call( event.clipboardData.items ) : [];
+		var image = items.filter( function( item ) { return item.kind === "file" && /^image\//.test( item.type ); } )[ 0 ];
+
+		if( image ) {
+			event.preventDefault();
+			attach( image.getAsFile() );
+		}
+	} );
+
+	// Dropping: the whole window takes the image, with a sign saying so while it's dragged over
+	var dragging = 0;
+
+	function carriesFiles( event ) {
+		return event.dataTransfer && Array.prototype.indexOf.call( event.dataTransfer.types, "Files" ) !== -1;
+	}
+
+	window.addEventListener( "dragenter", function( event ) {
+		if( carriesFiles( event ) ) {
+			dragging++;
+			room.classList.add( "is-dropping" );
+		}
+	} );
+
+	window.addEventListener( "dragleave", function( event ) {
+		if( carriesFiles( event ) && --dragging <= 0 ) {
+			dragging = 0;
+			room.classList.remove( "is-dropping" );
+		}
+	} );
+
+	window.addEventListener( "dragover", function( event ) {
+		if( carriesFiles( event ) ) {
+			event.preventDefault();
+		}
+	} );
+
+	window.addEventListener( "drop", function( event ) {
+		if( carriesFiles( event ) ) {
+			event.preventDefault();
+			dragging = 0;
+			room.classList.remove( "is-dropping" );
+			attach( event.dataTransfer.files[ 0 ] );
+		}
+	} );
+
+	/*
+	 * Saying something: always a multipart form, with or without an image, sent with XMLHttpRequest so we can show the upload's progress
+	 */
 	form.addEventListener( "submit", function( event ) {
 		event.preventDefault();
 		var name = form.elements.name.value.trim();
 		var text = form.elements.text;
+
+		if( !text.value.trim() && !attached ) {
+			text.focus();
+			return;
+		}
 
 		try {
 			localStorage.setItem( "live-name", name );
 		}
 		catch( e ) {}
 
-		post( "/live/say", { name: name, text: text.value } ).then( function( response ) {
-			if( response && response.ok ) {
-				text.value = "";
-			}
-		} );
+		var data = new FormData();
+		data.append( "name", name );
+		data.append( "text", text.value );
 
+		if( attached ) {
+			data.append( "image", attached, attached.type === "image/png" ? "image.png" : "image.jpg" );
+		}
+
+		var request = new XMLHttpRequest();
+		request.open( "POST", "/live/say" );
+
+		if( attached ) {
+			request.upload.onprogress = function( e ) {
+				if( e.lengthComputable ) {
+					note.textContent = "Sending… " + Math.round( e.loaded / e.total * 100 ) + "%";
+				}
+			};
+		}
+
+		request.onload = function() {
+			note.textContent = complaint( request.status );
+
+			if( request.status >= 200 && request.status < 300 ) {
+				text.value = "";
+				detach();
+			}
+		};
+
+		request.onerror = function() {
+			note.textContent = "That didn't go through. Is the server up?";
+		};
+
+		request.send( data );
 		text.focus();
 	} );
 
@@ -204,10 +362,32 @@
 		return d ? d + "d " + h + "h" : h ? h + "h " + m + "m" : m ? m + "m " + s + "s" : s + "s";
 	}
 
+	function kilobytes( bytes ) {
+		return Math.round( bytes / 1024 ) + " KB";
+	}
+
 	function megabytes( bytes ) {
 		return Math.round( bytes / 1048576 ) + " MB";
 	}
 
-	log.scrollTop = log.scrollHeight;
+	/*
+	 * The log follows the conversation, staying at the bottom as messages come in and their images load, unless the visitor has scrolled up to read
+	 */
+	var atBottom = true;
+
+	function follow() {
+		if( atBottom ) {
+			log.scrollTop = log.scrollHeight;
+		}
+	}
+
+	log.addEventListener( "scroll", function() {
+		atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+	} );
+
+	// Image loads don't bubble, but they can be caught on the way down
+	log.addEventListener( "load", follow, true );
+
+	follow();
 	connect();
 } )();

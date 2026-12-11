@@ -1,7 +1,7 @@
 <wo:WrapperComponent>
 	<wo:container elementName="div" class="live" data-after="$lastMessageID">
 		<h1>Baðstofan</h1>
-		<p class="live-lede">A live room. On Icelandic farms, the baðstofa was where everyone gathered in the evening to work, talk and read aloud. This one is a single page, and everything that moves on it comes from the server over one stream of <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">server-sent events</a>. Say something, and everyone here sees it as you send it.</p>
+		<p class="live-lede">A live room. On Icelandic farms, the baðstofa was where everyone gathered in the evening to work, talk and read aloud. This one is a single page, and everything that moves on it comes from the server over one stream of <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">server-sent events</a>. Say something, and everyone here sees it as you send it. Paste or drop an image, too.</p>
 
 		<p class="live-status"><span class="live-dot" aria-hidden="true"></span> <span data-live="state">Connecting…</span> · <strong data-live="here"><wo:str value="$here" /></strong> here now</p>
 
@@ -10,9 +10,15 @@
 				<ol class="live-log" aria-live="polite"><wo:repetition list="$messages" item="$currentMessage"><wo:LiveMessage message="$currentMessage" /></wo:repetition></ol>
 				<p class="live-empty">Nobody's said anything since the server last started. Go first.</p>
 
-				<form class="live-say" action="/live/say" method="post">
+				<form class="live-say" action="/live/say" method="post" enctype="multipart/form-data">
+					<div class="live-attached" data-live="attached" hidden="hidden">
+						<img alt="The image you're about to send" />
+						<span data-live="attached-info"></span>
+						<button type="button" data-live="detach" aria-label="Remove the image">✕</button>
+					</div>
 					<input type="text" name="name" maxlength="24" placeholder="Your name" aria-label="Your name" autocomplete="nickname" />
-					<input type="text" name="text" maxlength="280" placeholder="Say something" aria-label="Message" required="required" autocomplete="off" />
+					<input type="text" name="text" maxlength="280" placeholder="Say something" aria-label="Message" autocomplete="off" />
+					<label class="live-attach" title="Add an image. You can paste or drop one, too."><input type="file" name="image" accept="image/*" /><span aria-hidden="true">📎</span><span class="live-hidden">Add an image</span></label>
 					<button type="submit" class="button">Say</button>
 				</form>
 				<p class="live-note" data-live="note" role="status"></p>
@@ -46,6 +52,7 @@
 		</div>
 
 		<div class="live-float" aria-hidden="true"></div>
+		<div class="live-drop" aria-hidden="true"><p>Drop an image to add it</p></div>
 
 		<h2>How it's made</h2>
 		<p>Each visitor's browser opens an <code>EventSource</code> on <code>/live/stream</code>. The route answers with a streaming response that has no length, so the adaptor sends whatever's read from its stream as it arrives, until the stream ends:</p>
@@ -57,6 +64,7 @@ response.setHeader( "Content-Type", "text/event-stream; charset=utf-8" );
 return response;</code></pre>
 		<p>Messages are rendered once, by a component, and the same HTML goes to everyone:</p>
 		<pre><code class="language-java">.map( "/live/say", request -&gt; Live.say( request, message -&gt; LiveMessage.render( message, request.context() ) ) )</code></pre>
+		<p>Images are sent as a multipart form, which the route reads part by part as it arrives, with <code>incomingParts()</code>. The browser shrinks an image before sending it, and the server decodes it and draws it anew, so what's served is always an image the server made: no metadata, and at most 1280 pixels across.</p>
 		<p>The room's in memory and keeps its last 50 messages. It empties when the server restarts. The source is in <a href="https://github.com/ngobjects/ng-website/blob/main/src/main/java/ng/website/Live.java">Live.java</a>.</p>
 	</wo:container>
 	<wo:stylesheet filename="live.css" />
