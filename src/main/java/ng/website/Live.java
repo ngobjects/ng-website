@@ -24,8 +24,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Function;
 
-import ng.appserver.http.NGMultipartRequest;
 import ng.appserver.http.NGRequest;
+import ng.appserver.http.NGRequestBody;
 import ng.appserver.http.NGResponse;
 import ng.appserver.http.NGResponses;
 
@@ -203,7 +203,7 @@ public class Live {
 		final Said said;
 
 		try {
-			said = request instanceof NGMultipartRequest multipart ? readParts( multipart ) : new Said( request.formValueForKey( "name" ), request.formValueForKey( "text" ), null );
+			said = request.body() instanceof NGRequestBody.Multipart multipart ? readParts( request, multipart ) : new Said( request.formValueForKey( "name" ), request.formValueForKey( "text" ), null );
 		}
 		catch( final TooLargeException e ) {
 			return NGResponses.of( 413, "That's too large" );
@@ -277,7 +277,7 @@ public class Live {
 	/**
 	 * @return What was said in the request's parts, read as they arrive, so nothing's read past the limits and nothing's kept in temporary files
 	 */
-	private static Said readParts( final NGMultipartRequest request ) throws TooLargeException {
+	private static Said readParts( final NGRequest request, final NGRequestBody.Multipart multipart ) throws TooLargeException {
 		final Long contentLength = request.contentLength();
 
 		if( contentLength != null && contentLength > MAX_UPLOAD_LENGTH + MAX_FIELD_LENGTH * 2 ) {
@@ -288,7 +288,7 @@ public class Live {
 		String text = null;
 		byte[] image = null;
 
-		for( final NGMultipartRequest.Part part : request.incomingParts() ) {
+		for( final NGRequestBody.Multipart.Part part : multipart.incomingParts() ) {
 			switch( part.name() == null ? "" : part.name() ) {
 				case "name" -> name = new String( readAtMost( part, MAX_FIELD_LENGTH ), StandardCharsets.UTF_8 );
 				case "text" -> text = new String( readAtMost( part, MAX_FIELD_LENGTH ), StandardCharsets.UTF_8 );
@@ -307,7 +307,7 @@ public class Live {
 	 * @return The part's content
 	 * @throws TooLargeException if there's more of it than the given number of bytes
 	 */
-	private static byte[] readAtMost( final NGMultipartRequest.Part part, final int max ) throws TooLargeException {
+	private static byte[] readAtMost( final NGRequestBody.Multipart.Part part, final int max ) throws TooLargeException {
 		try( final InputStream stream = part.stream() ) {
 			final byte[] bytes = stream.readNBytes( max + 1 );
 
